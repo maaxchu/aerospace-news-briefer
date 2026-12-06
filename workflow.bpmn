@@ -6,7 +6,7 @@
     <bpmn:participant id="dashboard_view" name="Review the news dashboard" processRef="dashboard_process" />
   </bpmn:collaboration>
   <bpmn:process id="workflow_process" isExecutable="false">
-    <bpmn:documentation>One run produces one locally saved daily digest, due at 9 a.m. America/New_York with catch-up after sleep. Collection and assessment use one saved watchlist snapshot for that run. The program retains source records and publishes validated results and history to shared data for review in the separate dashboard workflow. The default watchlist is Archer Aviation, Kratos Defense and GE Aerospace. Independent feeds cover industrials, aerospace, defense and the GE Aerospace–Consolidated Precision Products acquisition. On failure the program records the stage in the shared run data and a later due check may retry. Full design: ps5/docs/superpowers/specs/2026-11-17-news-digest-design.md.</bpmn:documentation>
+    <bpmn:documentation>One run produces one locally saved daily digest, due at 9 a.m. America/New_York with catch-up after sleep. Collection and assessment use one saved watchlist snapshot for that run. The program retains source records and publishes validated results and history to shared data for review in the separate dashboard workflow. The default watchlist is Archer Aviation, Kratos Defense and GE Aerospace. Independent feeds cover industrials, aerospace, defense and the GE Aerospace–Consolidated Precision Products acquisition. On failure the program records the stage in the shared run data and a later due check may retry. Full design: docs/superpowers/specs/2026-11-17-news-digest-design.md.</bpmn:documentation>
     <bpmn:laneSet id="lanes">
       <bpmn:lane id="lane_human" name="HUMAN operator" />
       <bpmn:lane id="lane_agent" name="AI AGENT">
@@ -23,7 +23,7 @@
       <bpmn:outgoing>to_collect</bpmn:outgoing>
     </bpmn:startEvent>
     <bpmn:scriptTask id="collect_articles" name="Collect new articles&#10;news_sources.py">
-      <bpmn:documentation>ps5/news_sources.py collects bounded public RSS/Atom records. ps5/news_digest.py reads the saved watchlist once and uses ps5/watchlist.py to build company searches alongside the independent feeds in ps5/config.json. It retains collection records in shared run data, filters covered URLs, and passes the same in-memory watchlist snapshot to assessment.</bpmn:documentation>
+      <bpmn:documentation>news_sources.py collects bounded public RSS/Atom records. news_digest.py reads the saved watchlist once and uses watchlist.py to build company searches alongside the independent feeds in config.json. It retains collection records in shared run data, filters covered URLs, and passes the same in-memory watchlist snapshot to assessment.</bpmn:documentation>
       <bpmn:incoming>to_collect</bpmn:incoming>
       <bpmn:outgoing>to_assess</bpmn:outgoing>
       <bpmn:property id="collect_history_input" name="__targetRef_placeholder" />
@@ -43,7 +43,7 @@
       </bpmn:dataOutputAssociation>
     </bpmn:scriptTask>
     <bpmn:serviceTask id="assess_news" name="Select and explain important developments&#10;assess-news.md">
-      <bpmn:documentation>ps5/skills/assess-news/SKILL.md: assess the supplied records, prior coverage and in-memory watchlist snapshot passed from collection via ps5/news_assess.py and the signed-in Codex CLI. Return structured selections and reasons using supplied source ids. When there are no new records the program produces an empty assessment without calling the agent.</bpmn:documentation>
+      <bpmn:documentation>skills/assess-news/SKILL.md: assess the supplied records, prior coverage and in-memory watchlist snapshot passed from collection via news_assess.py and the signed-in Codex CLI. Return structured selections and reasons using supplied source ids. When there are no new records the program produces an empty assessment without calling the agent.</bpmn:documentation>
       <bpmn:incoming>to_assess</bpmn:incoming>
       <bpmn:outgoing>to_save</bpmn:outgoing>
       <bpmn:property id="articles_input" name="__targetRef_placeholder" />
@@ -64,7 +64,7 @@
       </bpmn:dataOutputAssociation>
     </bpmn:serviceTask>
     <bpmn:scriptTask id="save_digest" name="Save daily digest&#10;news_digest.py">
-      <bpmn:documentation>ps5/news_digest.py: bind source ids to original URLs and validate the assessment. Write the output JSON in shared runs, publish dated Markdown in shared digests, then update history. The dated digest and matching output make the assessment available to the dashboard. Reconstruct successful dates and prior coverage from the saved pairs.</bpmn:documentation>
+      <bpmn:documentation>news_digest.py: bind source ids to original URLs and validate the assessment. Write the output JSON in shared runs, publish dated Markdown in shared digests, then update history. The dated digest and matching output make the assessment available to the dashboard. Reconstruct successful dates and prior coverage from the saved pairs.</bpmn:documentation>
       <bpmn:incoming>to_save</bpmn:incoming>
       <bpmn:outgoing>to_end</bpmn:outgoing>
       <bpmn:property id="draft_input" name="__targetRef_placeholder" />
@@ -115,12 +115,12 @@
       <bpmn:outgoing>to_choose_watched_companies</bpmn:outgoing>
     </bpmn:startEvent>
     <bpmn:userTask id="choose_watched_companies" name="Choose a company to add or remove&#10;app.js">
-      <bpmn:documentation>ps5/web/app.js: submit a company name, exchange-qualified symbol and optional aliases, or confirm removal of a saved company.</bpmn:documentation>
+      <bpmn:documentation>web/app.js: submit a company name, exchange-qualified symbol and optional aliases, or confirm removal of a saved company.</bpmn:documentation>
       <bpmn:incoming>to_choose_watched_companies</bpmn:incoming>
       <bpmn:outgoing>to_save_watchlist</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:scriptTask id="save_watchlist" name="Save watchlist&#10;watchlist.py">
-      <bpmn:documentation>ps5/watchlist.py reads, validates and atomically updates the shared watchlist through ps5/dashboard.py. The dashboard shows rejected edits by the action.</bpmn:documentation>
+      <bpmn:documentation>watchlist.py reads, validates and atomically updates the shared watchlist through dashboard.py. The dashboard shows rejected edits by the action.</bpmn:documentation>
       <bpmn:incoming>to_save_watchlist</bpmn:incoming>
       <bpmn:outgoing>to_watchlist_saved</bpmn:outgoing>
       <bpmn:property id="existing_watchlist_input" name="__targetRef_placeholder" />
@@ -141,7 +141,7 @@
     <bpmn:sequenceFlow id="to_watchlist_saved" sourceRef="save_watchlist" targetRef="watchlist_saved" />
   </bpmn:process>
   <bpmn:process id="dashboard_process" isExecutable="false">
-    <bpmn:documentation>One run opens the local dashboard to review the latest saved news or a watched company's detail page. Views use shared watchlist and published run data. An optional company page loads a TradingView quote, chart and fundamentals for the selected public ticker. Saved news and acquisitions remain available when the provider cannot load data. Full design: ps5/docs/superpowers/specs/2026-11-18-portfolio-dashboard-design.md.</bpmn:documentation>
+    <bpmn:documentation>One run opens the local dashboard to review the latest saved news or a watched company's detail page. Views use shared watchlist and published run data. An optional company page loads a TradingView quote, chart and fundamentals for the selected public ticker. Saved news and acquisitions remain available when the provider cannot load data. Full design: docs/superpowers/specs/2026-11-18-portfolio-dashboard-design.md.</bpmn:documentation>
     <bpmn:laneSet id="dashboard_lanes">
       <bpmn:lane id="dashboard_lane_human" name="HUMAN operator">
         <bpmn:flowNodeRef>dashboard_opened</bpmn:flowNodeRef>
@@ -161,7 +161,7 @@
       <bpmn:outgoing>to_load_saved_news</bpmn:outgoing>
     </bpmn:startEvent>
     <bpmn:scriptTask id="load_saved_news" name="Load saved news and watchlist&#10;dashboard.py">
-      <bpmn:documentation>ps5/dashboard.py: read the shared watchlist and the latest 30 published dates with matching outputs. Return news categories, company matches and freshness to the browser.</bpmn:documentation>
+      <bpmn:documentation>dashboard.py: read the shared watchlist and the latest 30 published dates with matching outputs. Return news categories, company matches, freshness and a seven-day recap grouped by current watchlist company to the browser. Count saved days with matching outputs and preserve the original source links.</bpmn:documentation>
       <bpmn:incoming>to_load_saved_news</bpmn:incoming>
       <bpmn:outgoing>to_read_dashboard</bpmn:outgoing>
       <bpmn:property id="dashboard_state_input" name="__targetRef_placeholder" />
@@ -179,7 +179,7 @@
       </bpmn:dataInputAssociation>
     </bpmn:scriptTask>
     <bpmn:userTask id="read_dashboard" name="Review news and portfolio&#10;app.js">
-      <bpmn:documentation>ps5/web/app.js: browse General News, Company News, Acquisitions or Portfolio. Company links also support direct navigation.</bpmn:documentation>
+      <bpmn:documentation>web/app.js: browse General News, Company News, Acquisitions, Weekly Recap or Portfolio. Weekly Recap shows the seven-day coverage count and ranked stories by company. Company links also support direct navigation.</bpmn:documentation>
       <bpmn:incoming>to_read_dashboard</bpmn:incoming>
       <bpmn:outgoing>to_company_page_wanted</bpmn:outgoing>
     </bpmn:userTask>
@@ -189,7 +189,7 @@
       <bpmn:outgoing>to_dashboard_reviewed</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:scriptTask id="load_company_page" name="Load company details&#10;app.js">
-      <bpmn:documentation>ps5/web/app.js requests the company's saved news and acquisitions from ps5/dashboard.py and loads TradingView widgets for the selected symbol. The company page links to the provider when market data is unavailable.</bpmn:documentation>
+      <bpmn:documentation>web/app.js requests the company's saved news and acquisitions from dashboard.py and loads TradingView widgets for the selected symbol. The company page links to the provider when market data is unavailable.</bpmn:documentation>
       <bpmn:incoming>to_load_company_page</bpmn:incoming>
       <bpmn:outgoing>to_read_company_page</bpmn:outgoing>
       <bpmn:property id="company_detail_input" name="__targetRef_placeholder" />
@@ -211,7 +211,7 @@
       </bpmn:dataInputAssociation>
     </bpmn:scriptTask>
     <bpmn:userTask id="read_company_page" name="Review company news and financials&#10;app.js">
-      <bpmn:documentation>ps5/web/app.js: inspect saved company news and acquisitions, stock chart and available fundamentals.</bpmn:documentation>
+      <bpmn:documentation>web/app.js: inspect saved company news and acquisitions, stock chart and available fundamentals.</bpmn:documentation>
       <bpmn:incoming>to_read_company_page</bpmn:incoming>
       <bpmn:outgoing>to_company_page_reviewed</bpmn:outgoing>
     </bpmn:userTask>

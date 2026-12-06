@@ -1,0 +1,21 @@
+{
+  "articles": [
+    {
+      "id": "cd9b4a941b8e059b",
+      "title": "GE and BETA hybrid-electric takeoff test",
+      "url": "https://www.geaerospace.com/news/press-releases/ge-aerospace-partners-beta-technologies-worlds-first-hybrid-electric-assisted",
+      "source": "GE Aerospace",
+      "published_at": "2026-11-04T00:00:00+00:00",
+      "retrieved_at": "2026-11-17T17:40:33.635878+00:00",
+      "text": "Research summary (paraphrase of the public source, not full article text): GE Aerospace and BETA Technologies announced a hybrid-electric assisted takeoff milestone with a modified Saab 340B. A conventional CT7 engine operated on one side and an integrated hybrid-electric propulsion system on the other. Electric motors and batteries supplemented power during takeoff. Early observations indicated less noise than gas engines alone. Earlier tests included electrical assistance during climb and cruise. These are test observations and technology development, not commercial certification or production-yield measurements.",
+      "content_extent": "excerpt",
+      "preparation": "Source reviewed through web retrieval; title paraphrased and factual notes condensed by assistant. Historical example, not a fresh-news claim.",
+      "publication_date_precision": "day; midnight is a normalization, exact publication time was not supplied"
+    }
+  ],
+  "feed_errors": [],
+  "date_errors": [],
+  "record_errors": [],
+  "mode": "historical",
+  "batch_context": "Assessed together with nine other real records; original batch is ../verified-real-batch."
+}

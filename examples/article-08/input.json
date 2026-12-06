@@ -1,0 +1,21 @@
+{
+  "articles": [
+    {
+      "id": "41b9aa76e66f31ba",
+      "title": "Kratos portable space-awareness terminal launch",
+      "url": "https://www.kratosdefense.com/newsroom/kratos-introduces-knownspace-recon-portable-terminal-for-space-domain-awareness-anywhere",
+      "source": "Kratos Defense",
+      "published_at": "2026-11-12T00:00:00+00:00",
+      "retrieved_at": "2026-11-17T17:40:33.635878+00:00",
+      "text": "Research summary (paraphrase of the public source, not full article text): Kratos announced KnownSpace Recon+, a portable terminal combining multiple radio-frequency space-domain-awareness capabilities. The product is commercially available and the company says multiple US government agencies have purchased units. It allows signal detection and characterization in a deployable system rather than requiring a fixed gateway. The supplied material includes neither contract prices nor revenue forecasts.",
+      "content_extent": "excerpt",
+      "preparation": "Source reviewed through web retrieval; title paraphrased and factual notes condensed by assistant. Historical example, not a fresh-news claim.",
+      "publication_date_precision": "day; midnight is a normalization, exact publication time was not supplied"
+    }
+  ],
+  "feed_errors": [],
+  "date_errors": [],
+  "record_errors": [],
+  "mode": "historical",
+  "batch_context": "Assessed together with nine other real records; original batch is ../verified-real-batch."
+}

@@ -1,0 +1,21 @@
+{
+  "articles": [
+    {
+      "id": "b7fb2f7aaf75bcd5",
+      "title": "Kratos NASA spacecraft power-conversion subcontract",
+      "url": "https://www.kratosdefense.com/newsroom/kratos-receives-33-6-million-contract-to-provide-power-conversion-system-for-nasas-historic-sr-1-freedom-nuclear-powered-spacecraft",
+      "source": "Kratos Defense",
+      "published_at": "2026-10-28T00:00:00+00:00",
+      "retrieved_at": "2026-11-17T17:40:33.635878+00:00",
+      "text": "Research summary (paraphrase of the public source, not full article text): Kratos announced a $33.6 million contract to design, build and deliver a power-conversion system for NASA Space Reactor-1 Freedom. It will work as a subcontractor to Sierra Lobo under the NASA SpaceDOC III contract. NASA targets a 2028 launch for this nuclear-fission-powered interplanetary spacecraft. Targeted launch timing is prospective rather than proof of completion.",
+      "content_extent": "excerpt",
+      "preparation": "Source reviewed through web retrieval; title paraphrased and factual notes condensed by assistant. Historical example, not a fresh-news claim.",
+      "publication_date_precision": "day; midnight is a normalization, exact publication time was not supplied"
+    }
+  ],
+  "feed_errors": [],
+  "date_errors": [],
+  "record_errors": [],
+  "mode": "historical",
+  "batch_context": "Assessed together with nine other real records; original batch is ../verified-real-batch."
+}

@@ -1,0 +1,527 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="definitions" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:collaboration id="collaboration">
+    <bpmn:participant id="workflow" name="Daily aerospace and industrials news digest" processRef="workflow_process" />
+    <bpmn:participant id="watchlist_maintenance" name="Maintain the portfolio watchlist" processRef="watchlist_process" />
+    <bpmn:participant id="dashboard_view" name="Review the news dashboard" processRef="dashboard_process" />
+  </bpmn:collaboration>
+  <bpmn:process id="workflow_process" isExecutable="false">
+    <bpmn:documentation>One run produces one locally saved daily digest, due at 9 a.m. America/New_York with catch-up after sleep. Collection and assessment use one saved watchlist snapshot for that run. The program retains source records and publishes validated results and history to shared data for review in the separate dashboard workflow. The default watchlist is Archer Aviation, Kratos Defense and GE Aerospace. Independent feeds cover industrials, aerospace, defense and the GE Aerospace–Consolidated Precision Products acquisition. On failure the program records the stage in the shared run data and a later due check may retry. Full design: ps5/docs/superpowers/specs/2026-11-17-news-digest-design.md.</bpmn:documentation>
+    <bpmn:laneSet id="lanes">
+      <bpmn:lane id="lane_human" name="HUMAN operator" />
+      <bpmn:lane id="lane_agent" name="AI AGENT">
+        <bpmn:flowNodeRef>assess_news</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="lane_program" name="PROGRAM">
+        <bpmn:flowNodeRef>daily_trigger</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>collect_articles</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>save_digest</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>digest_ready</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="daily_trigger" name="9 a.m. America/New_York reached">
+      <bpmn:outgoing>to_collect</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:scriptTask id="collect_articles" name="Collect new articles&#10;news_sources.py">
+      <bpmn:documentation>ps5/news_sources.py collects bounded public RSS/Atom records. ps5/news_digest.py reads the saved watchlist once and uses ps5/watchlist.py to build company searches alongside the independent feeds in ps5/config.json. It retains collection records in shared run data, filters covered URLs, and passes the same in-memory watchlist snapshot to assessment.</bpmn:documentation>
+      <bpmn:incoming>to_collect</bpmn:incoming>
+      <bpmn:outgoing>to_assess</bpmn:outgoing>
+      <bpmn:property id="collect_history_input" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="collect_reads_history">
+        <bpmn:sourceRef>digest_archive</bpmn:sourceRef>
+        <bpmn:targetRef>collect_history_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="collect_reads_watchlist">
+        <bpmn:sourceRef>collection_watchlist</bpmn:sourceRef>
+        <bpmn:targetRef>collect_history_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation id="write_articles">
+        <bpmn:targetRef>articles</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+      <bpmn:dataOutputAssociation id="capture_watchlist_snapshot">
+        <bpmn:targetRef>assessment_watchlist</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:scriptTask>
+    <bpmn:serviceTask id="assess_news" name="Select and explain important developments&#10;assess-news.md">
+      <bpmn:documentation>ps5/skills/assess-news/SKILL.md: assess the supplied records, prior coverage and in-memory watchlist snapshot passed from collection via ps5/news_assess.py and the signed-in Codex CLI. Return structured selections and reasons using supplied source ids. When there are no new records the program produces an empty assessment without calling the agent.</bpmn:documentation>
+      <bpmn:incoming>to_assess</bpmn:incoming>
+      <bpmn:outgoing>to_save</bpmn:outgoing>
+      <bpmn:property id="articles_input" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="read_articles">
+        <bpmn:sourceRef>articles</bpmn:sourceRef>
+        <bpmn:targetRef>articles_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="assess_reads_history">
+        <bpmn:sourceRef>digest_archive</bpmn:sourceRef>
+        <bpmn:targetRef>articles_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="assess_uses_watchlist">
+        <bpmn:sourceRef>assessment_watchlist</bpmn:sourceRef>
+        <bpmn:targetRef>articles_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation id="write_draft">
+        <bpmn:targetRef>digest_draft</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:scriptTask id="save_digest" name="Save daily digest&#10;news_digest.py">
+      <bpmn:documentation>ps5/news_digest.py: bind source ids to original URLs and validate the assessment. Write the output JSON in shared runs, publish dated Markdown in shared digests, then update history. The dated digest and matching output make the assessment available to the dashboard. Reconstruct successful dates and prior coverage from the saved pairs.</bpmn:documentation>
+      <bpmn:incoming>to_save</bpmn:incoming>
+      <bpmn:outgoing>to_end</bpmn:outgoing>
+      <bpmn:property id="draft_input" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="read_draft">
+        <bpmn:sourceRef>digest_draft</bpmn:sourceRef>
+        <bpmn:targetRef>draft_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation id="save_run_output">
+        <bpmn:targetRef>articles</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+      <bpmn:dataOutputAssociation id="write_archive">
+        <bpmn:targetRef>digest_archive</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:scriptTask>
+    <bpmn:endEvent id="digest_ready" name="Daily digest saved">
+      <bpmn:incoming>to_end</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:dataStoreReference id="articles" name="Run records (shared data)">
+      <bpmn:documentation>Contains the dated collection input, validated assessment output and any per-run failure records under runs.</bpmn:documentation>
+    </bpmn:dataStoreReference>
+    <bpmn:dataObject id="draft_object" />
+    <bpmn:dataObjectReference id="digest_draft" name="Temporary structured assessment" dataObjectRef="draft_object" />
+    <bpmn:dataStoreReference id="digest_archive" name="Digests and history (shared data)">
+      <bpmn:documentation>Shared data is the project data folder by default. Schedule installation points the source project at the data folder under ~/Library/Application Support/SI212News/runtime. It contains published digests, historical coverage, failure and scheduler logs, and lock files.</bpmn:documentation>
+    </bpmn:dataStoreReference>
+    <bpmn:dataStoreReference id="collection_watchlist" name="Watchlist (watchlist.json)" />
+    <bpmn:dataObject id="watchlist_snapshot" />
+    <bpmn:dataObjectReference id="assessment_watchlist" name="Watchlist snapshot (in memory)" dataObjectRef="watchlist_snapshot" />
+    <bpmn:sequenceFlow id="to_collect" sourceRef="daily_trigger" targetRef="collect_articles" />
+    <bpmn:sequenceFlow id="to_assess" sourceRef="collect_articles" targetRef="assess_news" />
+    <bpmn:sequenceFlow id="to_save" sourceRef="assess_news" targetRef="save_digest" />
+    <bpmn:sequenceFlow id="to_end" sourceRef="save_digest" targetRef="digest_ready" />
+  </bpmn:process>
+  <bpmn:process id="watchlist_process" isExecutable="false">
+    <bpmn:documentation>One run applies one accepted watchlist change in Portfolio. The resulting watchlist is available to the dashboard immediately and to the next digest run when it snapshots the saved companies. Existing assessments are read as published.</bpmn:documentation>
+    <bpmn:laneSet id="watchlist_lanes">
+      <bpmn:lane id="watchlist_lane_human" name="HUMAN operator">
+        <bpmn:flowNodeRef>watchlist_change_requested</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>choose_watched_companies</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="watchlist_lane_agent" name="AI AGENT" />
+      <bpmn:lane id="watchlist_lane_program" name="PROGRAM">
+        <bpmn:flowNodeRef>save_watchlist</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>watchlist_saved</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="watchlist_change_requested" name="Portfolio change requested">
+      <bpmn:outgoing>to_choose_watched_companies</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="choose_watched_companies" name="Choose a company to add or remove&#10;app.js">
+      <bpmn:documentation>ps5/web/app.js: submit a company name, exchange-qualified symbol and optional aliases, or confirm removal of a saved company.</bpmn:documentation>
+      <bpmn:incoming>to_choose_watched_companies</bpmn:incoming>
+      <bpmn:outgoing>to_save_watchlist</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:scriptTask id="save_watchlist" name="Save watchlist&#10;watchlist.py">
+      <bpmn:documentation>ps5/watchlist.py reads, validates and atomically updates the shared watchlist through ps5/dashboard.py. The dashboard shows rejected edits by the action.</bpmn:documentation>
+      <bpmn:incoming>to_save_watchlist</bpmn:incoming>
+      <bpmn:outgoing>to_watchlist_saved</bpmn:outgoing>
+      <bpmn:property id="existing_watchlist_input" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="save_reads_watchlist">
+        <bpmn:sourceRef>saved_watchlist</bpmn:sourceRef>
+        <bpmn:targetRef>existing_watchlist_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation id="save_writes_watchlist">
+        <bpmn:targetRef>saved_watchlist</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:scriptTask>
+    <bpmn:endEvent id="watchlist_saved" name="Watchlist saved">
+      <bpmn:incoming>to_watchlist_saved</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:dataStoreReference id="saved_watchlist" name="Watchlist (watchlist.json)" />
+    <bpmn:sequenceFlow id="to_choose_watched_companies" sourceRef="watchlist_change_requested" targetRef="choose_watched_companies" />
+    <bpmn:sequenceFlow id="to_save_watchlist" sourceRef="choose_watched_companies" targetRef="save_watchlist" />
+    <bpmn:sequenceFlow id="to_watchlist_saved" sourceRef="save_watchlist" targetRef="watchlist_saved" />
+  </bpmn:process>
+  <bpmn:process id="dashboard_process" isExecutable="false">
+    <bpmn:documentation>One run opens the local dashboard to review the latest saved news or a watched company's detail page. Views use shared watchlist and published run data. An optional company page loads a TradingView quote, chart and fundamentals for the selected public ticker. Saved news and acquisitions remain available when the provider cannot load data. Full design: ps5/docs/superpowers/specs/2026-11-18-portfolio-dashboard-design.md.</bpmn:documentation>
+    <bpmn:laneSet id="dashboard_lanes">
+      <bpmn:lane id="dashboard_lane_human" name="HUMAN operator">
+        <bpmn:flowNodeRef>dashboard_opened</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>read_dashboard</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>company_page_wanted</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>read_company_page</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>dashboard_reviewed</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>company_page_reviewed</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="dashboard_lane_agent" name="AI AGENT" />
+      <bpmn:lane id="dashboard_lane_program" name="PROGRAM">
+        <bpmn:flowNodeRef>load_saved_news</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>load_company_page</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="dashboard_opened" name="Local dashboard opened">
+      <bpmn:outgoing>to_load_saved_news</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:scriptTask id="load_saved_news" name="Load saved news and watchlist&#10;dashboard.py">
+      <bpmn:documentation>ps5/dashboard.py: read the shared watchlist and the latest 30 published dates with matching outputs. Return news categories, company matches and freshness to the browser.</bpmn:documentation>
+      <bpmn:incoming>to_load_saved_news</bpmn:incoming>
+      <bpmn:outgoing>to_read_dashboard</bpmn:outgoing>
+      <bpmn:property id="dashboard_state_input" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="dashboard_reads_watchlist">
+        <bpmn:sourceRef>dashboard_watchlist</bpmn:sourceRef>
+        <bpmn:targetRef>dashboard_state_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="dashboard_reads_archive">
+        <bpmn:sourceRef>dashboard_archive</bpmn:sourceRef>
+        <bpmn:targetRef>dashboard_state_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="dashboard_reads_run_records">
+        <bpmn:sourceRef>dashboard_run_records</bpmn:sourceRef>
+        <bpmn:targetRef>dashboard_state_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+    </bpmn:scriptTask>
+    <bpmn:userTask id="read_dashboard" name="Review news and portfolio&#10;app.js">
+      <bpmn:documentation>ps5/web/app.js: browse General News, Company News, Acquisitions or Portfolio. Company links also support direct navigation.</bpmn:documentation>
+      <bpmn:incoming>to_read_dashboard</bpmn:incoming>
+      <bpmn:outgoing>to_company_page_wanted</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="company_page_wanted" name="Open a company page?">
+      <bpmn:incoming>to_company_page_wanted</bpmn:incoming>
+      <bpmn:outgoing>to_load_company_page</bpmn:outgoing>
+      <bpmn:outgoing>to_dashboard_reviewed</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:scriptTask id="load_company_page" name="Load company details&#10;app.js">
+      <bpmn:documentation>ps5/web/app.js requests the company's saved news and acquisitions from ps5/dashboard.py and loads TradingView widgets for the selected symbol. The company page links to the provider when market data is unavailable.</bpmn:documentation>
+      <bpmn:incoming>to_load_company_page</bpmn:incoming>
+      <bpmn:outgoing>to_read_company_page</bpmn:outgoing>
+      <bpmn:property id="company_detail_input" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="company_reads_watchlist">
+        <bpmn:sourceRef>company_watchlist</bpmn:sourceRef>
+        <bpmn:targetRef>company_detail_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="company_reads_archive">
+        <bpmn:sourceRef>company_archive</bpmn:sourceRef>
+        <bpmn:targetRef>company_detail_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="company_reads_run_records">
+        <bpmn:sourceRef>company_run_records</bpmn:sourceRef>
+        <bpmn:targetRef>company_detail_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="company_reads_market_data">
+        <bpmn:sourceRef>market_data</bpmn:sourceRef>
+        <bpmn:targetRef>company_detail_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+    </bpmn:scriptTask>
+    <bpmn:userTask id="read_company_page" name="Review company news and financials&#10;app.js">
+      <bpmn:documentation>ps5/web/app.js: inspect saved company news and acquisitions, stock chart and available fundamentals.</bpmn:documentation>
+      <bpmn:incoming>to_read_company_page</bpmn:incoming>
+      <bpmn:outgoing>to_company_page_reviewed</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="dashboard_reviewed" name="Dashboard reviewed">
+      <bpmn:incoming>to_dashboard_reviewed</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="company_page_reviewed" name="Company page reviewed">
+      <bpmn:incoming>to_company_page_reviewed</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:dataStoreReference id="dashboard_watchlist" name="Watchlist (watchlist.json)" />
+    <bpmn:dataStoreReference id="dashboard_archive" name="Digests and history (shared data)" />
+    <bpmn:dataStoreReference id="dashboard_run_records" name="Run records (shared data)" />
+    <bpmn:dataStoreReference id="company_watchlist" name="Watchlist (watchlist.json)" />
+    <bpmn:dataStoreReference id="company_archive" name="Digests and history (shared data)" />
+    <bpmn:dataStoreReference id="company_run_records" name="Run records (shared data)" />
+    <bpmn:dataStoreReference id="market_data" name="TradingView market data" />
+    <bpmn:sequenceFlow id="to_load_saved_news" sourceRef="dashboard_opened" targetRef="load_saved_news" />
+    <bpmn:sequenceFlow id="to_read_dashboard" sourceRef="load_saved_news" targetRef="read_dashboard" />
+    <bpmn:sequenceFlow id="to_company_page_wanted" sourceRef="read_dashboard" targetRef="company_page_wanted" />
+    <bpmn:sequenceFlow id="to_load_company_page" name="yes" sourceRef="company_page_wanted" targetRef="load_company_page" />
+    <bpmn:sequenceFlow id="to_dashboard_reviewed" name="no" sourceRef="company_page_wanted" targetRef="dashboard_reviewed" />
+    <bpmn:sequenceFlow id="to_read_company_page" sourceRef="load_company_page" targetRef="read_company_page" />
+    <bpmn:sequenceFlow id="to_company_page_reviewed" sourceRef="read_company_page" targetRef="company_page_reviewed" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="diagram">
+    <bpmndi:BPMNPlane id="plane" bpmnElement="collaboration">
+      <bpmndi:BPMNShape id="workflow_di" bpmnElement="workflow" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="762" height="560" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="daily_trigger_di" bpmnElement="daily_trigger">
+        <dc:Bounds x="240" y="482" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="collect_articles_di" bpmnElement="collect_articles">
+        <dc:Bounds x="326" y="460" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="assess_news_di" bpmnElement="assess_news">
+        <dc:Bounds x="506" y="250" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="save_digest_di" bpmnElement="save_digest">
+        <dc:Bounds x="686" y="460" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="digest_ready_di" bpmnElement="digest_ready">
+        <dc:Bounds x="836" y="482" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="articles_di" bpmnElement="articles">
+        <dc:Bounds x="351" y="565" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="digest_draft_di" bpmnElement="digest_draft">
+        <dc:Bounds x="538" y="355" width="36" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="digest_archive_di" bpmnElement="digest_archive">
+        <dc:Bounds x="711" y="565" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_human_di" bpmnElement="lane_human" isHorizontal="true">
+        <dc:Bounds x="190" y="80" width="732" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_agent_di" bpmnElement="lane_agent" isHorizontal="true">
+        <dc:Bounds x="190" y="220" width="732" height="210" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_program_di" bpmnElement="lane_program" isHorizontal="true">
+        <dc:Bounds x="190" y="430" width="732" height="210" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="to_collect_di" bpmnElement="to_collect">
+        <di:waypoint x="276" y="500" />
+        <di:waypoint x="326" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="to_assess_di" bpmnElement="to_assess">
+        <di:waypoint x="426" y="500" />
+        <di:waypoint x="466" y="500" />
+        <di:waypoint x="466" y="290" />
+        <di:waypoint x="506" y="290" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="to_save_di" bpmnElement="to_save">
+        <di:waypoint x="606" y="290" />
+        <di:waypoint x="646" y="290" />
+        <di:waypoint x="646" y="500" />
+        <di:waypoint x="686" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="to_end_di" bpmnElement="to_end">
+        <di:waypoint x="786" y="500" />
+        <di:waypoint x="836" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="write_articles_di" bpmnElement="write_articles">
+        <di:waypoint x="376" y="540" />
+        <di:waypoint x="376" y="565" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="write_draft_di" bpmnElement="write_draft">
+        <di:waypoint x="556" y="330" />
+        <di:waypoint x="556" y="355" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="read_articles_di" bpmnElement="read_articles">
+        <di:waypoint x="376" y="565" />
+        <di:waypoint x="556" y="330" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="write_archive_di" bpmnElement="write_archive">
+        <di:waypoint x="736" y="540" />
+        <di:waypoint x="736" y="565" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="read_draft_di" bpmnElement="read_draft">
+        <di:waypoint x="574" y="380" />
+        <di:waypoint x="686" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="collect_reads_history_di" bpmnElement="collect_reads_history">
+        <di:waypoint x="711" y="590" />
+        <di:waypoint x="426" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="assess_reads_history_di" bpmnElement="assess_reads_history">
+        <di:waypoint x="736" y="565" />
+        <di:waypoint x="556" y="330" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="save_run_output_di" bpmnElement="save_run_output">
+        <di:waypoint x="686" y="500" />
+        <di:waypoint x="401" y="590" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="collection_watchlist_di" bpmnElement="collection_watchlist">
+        <dc:Bounds x="421" y="565" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="assessment_watchlist_di" bpmnElement="assessment_watchlist">
+        <dc:Bounds x="601" y="355" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="collect_reads_watchlist_di" bpmnElement="collect_reads_watchlist">
+        <di:waypoint x="446" y="565" />
+        <di:waypoint x="376" y="540" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="assess_uses_watchlist_di" bpmnElement="assess_uses_watchlist">
+        <di:waypoint x="626" y="355" />
+        <di:waypoint x="556" y="330" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="watchlist_maintenance_di" bpmnElement="watchlist_maintenance" isHorizontal="true">
+        <dc:Bounds x="160" y="680" width="600" height="490" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="watchlist_change_requested_di" bpmnElement="watchlist_change_requested">
+        <dc:Bounds x="240" y="732" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="choose_watched_companies_di" bpmnElement="choose_watched_companies">
+        <dc:Bounds x="326" y="710" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="save_watchlist_di" bpmnElement="save_watchlist">
+        <dc:Bounds x="506" y="990" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="watchlist_saved_di" bpmnElement="watchlist_saved">
+        <dc:Bounds x="656" y="1012" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="saved_watchlist_di" bpmnElement="saved_watchlist">
+        <dc:Bounds x="531" y="1095" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="watchlist_lane_human_di" bpmnElement="watchlist_lane_human" isHorizontal="true">
+        <dc:Bounds x="190" y="680" width="570" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="watchlist_lane_agent_di" bpmnElement="watchlist_lane_agent" isHorizontal="true">
+        <dc:Bounds x="190" y="820" width="570" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="watchlist_lane_program_di" bpmnElement="watchlist_lane_program" isHorizontal="true">
+        <dc:Bounds x="190" y="960" width="570" height="210" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="to_choose_watched_companies_di" bpmnElement="to_choose_watched_companies">
+        <di:waypoint x="276" y="750" />
+        <di:waypoint x="326" y="750" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="to_save_watchlist_di" bpmnElement="to_save_watchlist">
+        <di:waypoint x="426" y="750" />
+        <di:waypoint x="466" y="750" />
+        <di:waypoint x="466" y="1030" />
+        <di:waypoint x="506" y="1030" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="to_watchlist_saved_di" bpmnElement="to_watchlist_saved">
+        <di:waypoint x="606" y="1030" />
+        <di:waypoint x="656" y="1030" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="save_writes_watchlist_di" bpmnElement="save_writes_watchlist">
+        <di:waypoint x="556" y="1070" />
+        <di:waypoint x="556" y="1095" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="save_reads_watchlist_di" bpmnElement="save_reads_watchlist">
+        <di:waypoint x="556" y="1095" />
+        <di:waypoint x="556" y="1070" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="dashboard_view_di" bpmnElement="dashboard_view" isHorizontal="true">
+        <dc:Bounds x="160" y="1210" width="1072" height="490" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="dashboard_opened_di" bpmnElement="dashboard_opened">
+        <dc:Bounds x="240" y="1262" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="load_saved_news_di" bpmnElement="load_saved_news">
+        <dc:Bounds x="356" y="1520" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="read_dashboard_di" bpmnElement="read_dashboard">
+        <dc:Bounds x="536" y="1240" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="company_page_wanted_di" bpmnElement="company_page_wanted">
+        <dc:Bounds x="686" y="1255" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="606" y="1232" width="90" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="load_company_page_di" bpmnElement="load_company_page">
+        <dc:Bounds x="816" y="1520" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="read_company_page_di" bpmnElement="read_company_page">
+        <dc:Bounds x="996" y="1240" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="dashboard_reviewed_di" bpmnElement="dashboard_reviewed">
+        <dc:Bounds x="786" y="1262" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="company_page_reviewed_di" bpmnElement="company_page_reviewed">
+        <dc:Bounds x="1146" y="1262" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="dashboard_watchlist_di" bpmnElement="dashboard_watchlist">
+        <dc:Bounds x="381" y="1625" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="dashboard_archive_di" bpmnElement="dashboard_archive">
+        <dc:Bounds x="451" y="1625" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="dashboard_run_records_di" bpmnElement="dashboard_run_records">
+        <dc:Bounds x="521" y="1625" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="company_watchlist_di" bpmnElement="company_watchlist">
+        <dc:Bounds x="841" y="1625" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="company_archive_di" bpmnElement="company_archive">
+        <dc:Bounds x="911" y="1625" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="company_run_records_di" bpmnElement="company_run_records">
+        <dc:Bounds x="981" y="1625" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="market_data_di" bpmnElement="market_data">
+        <dc:Bounds x="1051" y="1625" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="dashboard_lane_human_di" bpmnElement="dashboard_lane_human" isHorizontal="true">
+        <dc:Bounds x="190" y="1210" width="1042" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="dashboard_lane_agent_di" bpmnElement="dashboard_lane_agent" isHorizontal="true">
+        <dc:Bounds x="190" y="1350" width="1042" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="dashboard_lane_program_di" bpmnElement="dashboard_lane_program" isHorizontal="true">
+        <dc:Bounds x="190" y="1490" width="1042" height="210" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="to_load_saved_news_di" bpmnElement="to_load_saved_news">
+        <di:waypoint x="276" y="1280" />
+        <di:waypoint x="316" y="1280" />
+        <di:waypoint x="316" y="1560" />
+        <di:waypoint x="356" y="1560" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="to_read_dashboard_di" bpmnElement="to_read_dashboard">
+        <di:waypoint x="456" y="1560" />
+        <di:waypoint x="496" y="1560" />
+        <di:waypoint x="496" y="1280" />
+        <di:waypoint x="536" y="1280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="to_company_page_wanted_di" bpmnElement="to_company_page_wanted">
+        <di:waypoint x="636" y="1280" />
+        <di:waypoint x="686" y="1280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="to_load_company_page_di" bpmnElement="to_load_company_page">
+        <di:waypoint x="711" y="1305" />
+        <di:waypoint x="711" y="1560" />
+        <di:waypoint x="816" y="1560" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="717" y="1309" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="to_dashboard_reviewed_di" bpmnElement="to_dashboard_reviewed">
+        <di:waypoint x="736" y="1280" />
+        <di:waypoint x="786" y="1280" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="742" y="1262" width="14" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="to_read_company_page_di" bpmnElement="to_read_company_page">
+        <di:waypoint x="916" y="1560" />
+        <di:waypoint x="956" y="1560" />
+        <di:waypoint x="956" y="1280" />
+        <di:waypoint x="996" y="1280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="to_company_page_reviewed_di" bpmnElement="to_company_page_reviewed">
+        <di:waypoint x="1096" y="1280" />
+        <di:waypoint x="1146" y="1280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="dashboard_reads_watchlist_di" bpmnElement="dashboard_reads_watchlist">
+        <di:waypoint x="406" y="1625" />
+        <di:waypoint x="406" y="1600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="dashboard_reads_archive_di" bpmnElement="dashboard_reads_archive">
+        <di:waypoint x="476" y="1625" />
+        <di:waypoint x="406" y="1600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="dashboard_reads_run_records_di" bpmnElement="dashboard_reads_run_records">
+        <di:waypoint x="521" y="1650" />
+        <di:waypoint x="456" y="1560" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="company_reads_watchlist_di" bpmnElement="company_reads_watchlist">
+        <di:waypoint x="866" y="1625" />
+        <di:waypoint x="866" y="1600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="company_reads_archive_di" bpmnElement="company_reads_archive">
+        <di:waypoint x="936" y="1625" />
+        <di:waypoint x="866" y="1600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="company_reads_run_records_di" bpmnElement="company_reads_run_records">
+        <di:waypoint x="981" y="1650" />
+        <di:waypoint x="916" y="1560" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="company_reads_market_data_di" bpmnElement="company_reads_market_data">
+        <di:waypoint x="1051" y="1650" />
+        <di:waypoint x="916" y="1560" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="capture_watchlist_snapshot_di" bpmnElement="capture_watchlist_snapshot">
+        <di:waypoint x="426" y="500" />
+        <di:waypoint x="601" y="380" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

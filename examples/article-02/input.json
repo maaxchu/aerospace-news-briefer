@@ -1,0 +1,21 @@
+{
+  "articles": [
+    {
+      "id": "6d1afe94ab50a815",
+      "title": "Archer third-quarter update and Boeing businesses transaction",
+      "url": "https://investors.archer.com/news/news-details/2026/Archer-Announces-Q3-2026-Results-Receives-FAA-Market-Survey-Certificate-Unlocking-LA-Operations-and-Boeing-Deal-Close-Imminent/default.aspx",
+      "source": "Archer Aviation",
+      "published_at": "2026-11-09T00:00:00+00:00",
+      "retrieved_at": "2026-11-17T17:40:33.635878+00:00",
+      "text": "Research summary (paraphrase of the public source, not full article text): Archer reported third-quarter 2026 operating and financial results. The company says Midnight received an FAA Market Survey Special Airworthiness Certificate enabling operations in Los Angeles in coming weeks as it prepares for eIPP and LA28. Its acquisition of Boeing businesses Wisk, Insitu and SkyGrid was nearing closing. The update also reports testing for the Halo/Thunder hybrid autonomous platform with Anduril, a Formula 1 partnership and $1.4 billion liquidity. The announcement does not establish that the Boeing transaction had closed.",
+      "content_extent": "excerpt",
+      "preparation": "Source reviewed through web retrieval; title paraphrased and factual notes condensed by assistant. Historical example, not a fresh-news claim.",
+      "publication_date_precision": "day; midnight is a normalization, exact publication time was not supplied"
+    }
+  ],
+  "feed_errors": [],
+  "date_errors": [],
+  "record_errors": [],
+  "mode": "historical",
+  "batch_context": "Assessed together with nine other real records; original batch is ../verified-real-batch."
+}

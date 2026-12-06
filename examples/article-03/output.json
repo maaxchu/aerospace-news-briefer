@@ -1,0 +1,20 @@
+{
+  "assessments": [
+    {
+      "source_id": "eb5a3aa903174db2",
+      "include": false,
+      "reason": "The donations are philanthropy and do not materially change the tracked business or sector outlook."
+    }
+  ],
+  "items": [],
+  "explanation": "The donations are philanthropy and do not materially change the tracked business or sector outlook.",
+  "provenance": {
+    "assessed_at": "2026-11-17T18:07:34.604548+00:00",
+    "skill_sha256": "31cdda2c1e176ea9dcc41349b83519d21017da2f5295bf7b62cb1a739cb38d2e",
+    "engine": "codex exec",
+    "executed_at": "2026-11-17T18:06:35.011609+00:00",
+    "mode": "historical",
+    "original_batch": "verified-real-batch",
+    "evidence_note": "Actual per-record selection extracted from the original batch output; not a separate model invocation."
+  }
+}

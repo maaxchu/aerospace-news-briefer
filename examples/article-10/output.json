@@ -1,0 +1,56 @@
+{
+  "assessments": [
+    {
+      "source_id": "b7fb2f7aaf75bcd5",
+      "include": true,
+      "reason": "The $33.6 million NASA spacecraft subcontract is a material Kratos award."
+    }
+  ],
+  "items": [
+    {
+      "section": "company_news",
+      "status": "confirmed",
+      "headline": "Kratos wins $33.6 million NASA spacecraft power-conversion subcontract",
+      "entities": [
+        "Kratos Defense",
+        "NASA",
+        "Sierra Lobo"
+      ],
+      "category": "contract",
+      "importance": "high",
+      "summary": "Kratos announced a contract to design, build and deliver a power-conversion system for NASA's Space Reactor-1 Freedom spacecraft as a Sierra Lobo subcontractor. NASA targets a 2028 launch.",
+      "why_it_matters": "The award adds funded work in spacecraft power systems.",
+      "published_at": "2026-10-28T00:00:00+00:00",
+      "source_ids": [
+        "b7fb2f7aaf75bcd5"
+      ],
+      "source_urls": [
+        "https://www.kratosdefense.com/newsroom/kratos-receives-33-6-million-contract-to-provide-power-conversion-system-for-nasas-historic-sr-1-freedom-nuclear-powered-spacecraft"
+      ],
+      "uncertainties": [
+        "Only a condensed excerpt is supplied.",
+        "The 2028 launch is a target, not a completed milestone.",
+        "Exact publication time was not supplied."
+      ],
+      "metrics": [
+        {
+          "name": "contract value",
+          "value": 33.6,
+          "units": "USD million",
+          "as_of": "2026-10-28",
+          "basis": "announced Kratos subcontract"
+        }
+      ]
+    }
+  ],
+  "explanation": "The $33.6 million NASA spacecraft subcontract is a material Kratos award.",
+  "provenance": {
+    "assessed_at": "2026-11-17T18:07:34.604548+00:00",
+    "skill_sha256": "31cdda2c1e176ea9dcc41349b83519d21017da2f5295bf7b62cb1a739cb38d2e",
+    "engine": "codex exec",
+    "executed_at": "2026-11-17T18:06:35.011609+00:00",
+    "mode": "historical",
+    "original_batch": "verified-real-batch",
+    "evidence_note": "Actual per-record selection extracted from the original batch output; not a separate model invocation."
+  }
+}

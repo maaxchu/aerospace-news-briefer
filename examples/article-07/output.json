@@ -1,0 +1,96 @@
+{
+  "assessments": [
+    {
+      "source_id": "5fb1409f51cb4a1f",
+      "include": true,
+      "reason": "Quarterly orders, revenue, profit and raised guidance materially update GE's operating picture."
+    }
+  ],
+  "items": [
+    {
+      "section": "company_news",
+      "status": "confirmed",
+      "headline": "GE reports stronger third-quarter results and raises annual guidance",
+      "entities": [
+        "GE Aerospace"
+      ],
+      "category": "earnings",
+      "importance": "high",
+      "summary": "For the quarter ended September 30, GE reported $19.0 billion in orders, $14.1 billion in GAAP revenue, $13.3 billion in adjusted revenue, $2.8 billion in GAAP profit and $3.0 billion in adjusted operating profit. It reported higher deliveries and commercial services activity and raised full-year guidance.",
+      "why_it_matters": "The results indicate current demand and operating performance across GE's aerospace business.",
+      "published_at": "2026-10-20T00:00:00+00:00",
+      "source_ids": [
+        "5fb1409f51cb4a1f"
+      ],
+      "source_urls": [
+        "https://www.geaerospace.com/news/press-releases/ge-aerospace-announces-third-quarter-2026-results"
+      ],
+      "uncertainties": [
+        "Only a condensed excerpt is supplied.",
+        "The revised guidance figures and manufacturing yield rates are unavailable.",
+        "Exact publication time was not supplied."
+      ],
+      "metrics": [
+        {
+          "name": "orders",
+          "value": 19,
+          "units": "USD billion",
+          "as_of": "2026-09-30",
+          "basis": "third quarter 2026"
+        },
+        {
+          "name": "GAAP revenue",
+          "value": 14.1,
+          "units": "USD billion",
+          "as_of": "2026-09-30",
+          "basis": "third quarter 2026"
+        },
+        {
+          "name": "adjusted revenue",
+          "value": 13.3,
+          "units": "USD billion",
+          "as_of": "2026-09-30",
+          "basis": "third quarter 2026"
+        },
+        {
+          "name": "GAAP profit",
+          "value": 2.8,
+          "units": "USD billion",
+          "as_of": "2026-09-30",
+          "basis": "third quarter 2026"
+        },
+        {
+          "name": "adjusted operating profit",
+          "value": 3,
+          "units": "USD billion",
+          "as_of": "2026-09-30",
+          "basis": "third quarter 2026"
+        },
+        {
+          "name": "GAAP earnings per share",
+          "value": 2.32,
+          "units": "USD per share",
+          "as_of": "2026-09-30",
+          "basis": "third quarter 2026"
+        },
+        {
+          "name": "adjusted earnings per share",
+          "value": 2.25,
+          "units": "USD per share",
+          "as_of": "2026-09-30",
+          "basis": "third quarter 2026"
+        }
+      ]
+    }
+  ],
+  "explanation": "Quarterly orders, revenue, profit and raised guidance materially update GE's operating picture.",
+  "provenance": {
+    "assessed_at": "2026-11-17T18:07:34.604548+00:00",
+    "skill_sha256": "31cdda2c1e176ea9dcc41349b83519d21017da2f5295bf7b62cb1a739cb38d2e",
+    "engine": "codex exec",
+    "executed_at": "2026-11-17T18:06:35.011609+00:00",
+    "mode": "historical",
+    "original_batch": "verified-real-batch",
+    "evidence_note": "Actual per-record selection extracted from the original batch output; not a separate model invocation."
+  }
+}

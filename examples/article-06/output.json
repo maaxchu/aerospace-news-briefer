@@ -1,0 +1,55 @@
+{
+  "assessments": [
+    {
+      "source_id": "54db6b650e21b56e",
+      "include": true,
+      "reason": "Eight engine orders for two Navy destroyers are a concrete defense order for GE."
+    }
+  ],
+  "items": [
+    {
+      "section": "company_news",
+      "status": "confirmed",
+      "headline": "GE receives LM2500 engine orders for two Navy destroyers",
+      "entities": [
+        "GE Aerospace",
+        "US Navy"
+      ],
+      "category": "defense order",
+      "importance": "medium",
+      "summary": "GE announced orders for eight LM2500 marine gas turbines to power two future Flight III Arleigh Burke-class destroyers, with four engines per ship.",
+      "why_it_matters": "The orders extend demand for GE's naval propulsion engines.",
+      "published_at": "2026-11-02T00:00:00+00:00",
+      "source_ids": [
+        "54db6b650e21b56e"
+      ],
+      "source_urls": [
+        "https://www.geaerospace.com/news/press-releases/ge-aerospace-secures-orders-lm2500-marine-gas-turbines-power-next-generation-0"
+      ],
+      "uncertainties": [
+        "Only a condensed excerpt is supplied.",
+        "Order price is unavailable.",
+        "Exact publication time was not supplied."
+      ],
+      "metrics": [
+        {
+          "name": "engines ordered",
+          "value": 8,
+          "units": "engines",
+          "as_of": "2026-11-02",
+          "basis": "announced orders for two destroyers"
+        }
+      ]
+    }
+  ],
+  "explanation": "Eight engine orders for two Navy destroyers are a concrete defense order for GE.",
+  "provenance": {
+    "assessed_at": "2026-11-17T18:07:34.604548+00:00",
+    "skill_sha256": "31cdda2c1e176ea9dcc41349b83519d21017da2f5295bf7b62cb1a739cb38d2e",
+    "engine": "codex exec",
+    "executed_at": "2026-11-17T18:06:35.011609+00:00",
+    "mode": "historical",
+    "original_batch": "verified-real-batch",
+    "evidence_note": "Actual per-record selection extracted from the original batch output; not a separate model invocation."
+  }
+}

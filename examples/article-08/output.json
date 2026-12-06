@@ -1,0 +1,47 @@
+{
+  "assessments": [
+    {
+      "source_id": "41b9aa76e66f31ba",
+      "include": true,
+      "reason": "A commercially available Kratos space-awareness product has reported US government purchases."
+    }
+  ],
+  "items": [
+    {
+      "section": "company_news",
+      "status": "confirmed",
+      "headline": "Kratos launches portable space-awareness terminal and reports government purchases",
+      "entities": [
+        "Kratos Defense",
+        "US government agencies"
+      ],
+      "category": "product launch",
+      "importance": "medium",
+      "summary": "Kratos announced commercial availability of KnownSpace Recon+, a deployable radio-frequency space-awareness terminal, and said multiple US government agencies had purchased units.",
+      "why_it_matters": "The launch and initial purchases expand Kratos's space-domain-awareness offering beyond fixed gateways.",
+      "published_at": "2026-11-12T00:00:00+00:00",
+      "source_ids": [
+        "41b9aa76e66f31ba"
+      ],
+      "source_urls": [
+        "https://www.kratosdefense.com/newsroom/kratos-introduces-knownspace-recon-portable-terminal-for-space-domain-awareness-anywhere"
+      ],
+      "uncertainties": [
+        "Only a condensed excerpt is supplied.",
+        "Unit count, contract prices and revenue forecasts are unavailable.",
+        "Exact publication time was not supplied."
+      ],
+      "metrics": []
+    }
+  ],
+  "explanation": "A commercially available Kratos space-awareness product has reported US government purchases.",
+  "provenance": {
+    "assessed_at": "2026-11-17T18:07:34.604548+00:00",
+    "skill_sha256": "31cdda2c1e176ea9dcc41349b83519d21017da2f5295bf7b62cb1a739cb38d2e",
+    "engine": "codex exec",
+    "executed_at": "2026-11-17T18:06:35.011609+00:00",
+    "mode": "historical",
+    "original_batch": "verified-real-batch",
+    "evidence_note": "Actual per-record selection extracted from the original batch output; not a separate model invocation."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "assessments": [
+    {
+      "source_id": "cd9b4a941b8e059b",
+      "include": true,
+      "reason": "GE and BETA reported a hybrid-electric flight-test milestone with potential propulsion implications."
+    }
+  ],
+  "items": [
+    {
+      "section": "company_news",
+      "status": "confirmed",
+      "headline": "GE and BETA report hybrid-electric assisted takeoff test",
+      "entities": [
+        "GE Aerospace",
+        "BETA Technologies"
+      ],
+      "category": "technology milestone",
+      "importance": "medium",
+      "summary": "GE and BETA announced a modified Saab 340B test in which electric motors and batteries supplemented power during takeoff. Early observations indicated less noise than gas engines alone.",
+      "why_it_matters": "The test advances GE's work on hybrid-electric propulsion, though commercial readiness remains unestablished.",
+      "published_at": "2026-11-04T00:00:00+00:00",
+      "source_ids": [
+        "cd9b4a941b8e059b"
+      ],
+      "source_urls": [
+        "https://www.geaerospace.com/news/press-releases/ge-aerospace-partners-beta-technologies-worlds-first-hybrid-electric-assisted"
+      ],
+      "uncertainties": [
+        "Only a condensed excerpt is supplied.",
+        "No quantified noise reduction, commercial certification or production yield is supplied.",
+        "Exact publication time was not supplied."
+      ],
+      "metrics": []
+    }
+  ],
+  "explanation": "GE and BETA reported a hybrid-electric flight-test milestone with potential propulsion implications.",
+  "provenance": {
+    "assessed_at": "2026-11-17T18:07:34.604548+00:00",
+    "skill_sha256": "31cdda2c1e176ea9dcc41349b83519d21017da2f5295bf7b62cb1a739cb38d2e",
+    "engine": "codex exec",
+    "executed_at": "2026-11-17T18:06:35.011609+00:00",
+    "mode": "historical",
+    "original_batch": "verified-real-batch",
+    "evidence_note": "Actual per-record selection extracted from the original batch output; not a separate model invocation."
+  }
+}

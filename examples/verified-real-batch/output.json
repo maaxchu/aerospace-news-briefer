@@ -1,0 +1,412 @@
+{
+  "assessments": [
+    {
+      "source_id": "d2638abd0c34c4ca",
+      "include": true,
+      "reason": "Establishes the announced GE Aerospace–CPP deal terms and closing conditions for the dedicated watch section. The September announcement is historical; no later deal update is supplied."
+    },
+    {
+      "source_id": "6d1afe94ab50a815",
+      "include": true,
+      "reason": "Archer reported an FAA certificate, near-term Los Angeles plans, liquidity and a Boeing businesses transaction nearing closing."
+    },
+    {
+      "source_id": "eb5a3aa903174db2",
+      "include": false,
+      "reason": "The donations are philanthropy and do not materially change the tracked business or sector outlook."
+    },
+    {
+      "source_id": "ac903118e97e1a9f",
+      "include": true,
+      "reason": "GE joined a consortium pursuing a significant military aircraft modernization opportunity; no award is established."
+    },
+    {
+      "source_id": "cd9b4a941b8e059b",
+      "include": true,
+      "reason": "GE and BETA reported a hybrid-electric flight-test milestone with potential propulsion implications."
+    },
+    {
+      "source_id": "54db6b650e21b56e",
+      "include": true,
+      "reason": "Eight engine orders for two Navy destroyers are a concrete defense order for GE."
+    },
+    {
+      "source_id": "5fb1409f51cb4a1f",
+      "include": true,
+      "reason": "Quarterly orders, revenue, profit and raised guidance materially update GE's operating picture."
+    },
+    {
+      "source_id": "41b9aa76e66f31ba",
+      "include": true,
+      "reason": "A commercially available Kratos space-awareness product has reported US government purchases."
+    },
+    {
+      "source_id": "1b4cf0754a3552e5",
+      "include": true,
+      "reason": "The requirements review advances Kratos's work on a Space Force program, though it is an early engineering milestone."
+    },
+    {
+      "source_id": "b7fb2f7aaf75bcd5",
+      "include": true,
+      "reason": "The $33.6 million NASA spacecraft subcontract is a material Kratos award."
+    }
+  ],
+  "items": [
+    {
+      "section": "cpp_watch",
+      "status": "confirmed",
+      "headline": "GE Aerospace announced agreement to acquire CPP; no newer deal update supplied",
+      "entities": [
+        "GE Aerospace",
+        "Consolidated Precision Products",
+        "Warburg Pincus",
+        "Berkshire Partners"
+      ],
+      "category": "acquisition agreement",
+      "importance": "high",
+      "summary": "On September 8, GE Aerospace announced an agreement to buy CPP for $11.75 billion, with $7 billion of cash and the balance funded by new debt. Closing was expected in the second half of 2027, subject to approvals and customary conditions. The supplied records contain no subsequent financing, approval, timing, terms or integration update.",
+      "why_it_matters": "CPP's engineered castings would expand GE's aerospace supply capabilities if the transaction closes.",
+      "published_at": "2026-09-08T00:00:00+00:00",
+      "source_ids": [
+        "d2638abd0c34c4ca"
+      ],
+      "source_urls": [
+        "https://www.geaerospace.com/news/press-releases/ge-aerospace-acquire-consolidated-precision-products-cpp-expanding-mission-critical"
+      ],
+      "uncertainties": [
+        "Only a condensed excerpt is supplied.",
+        "The acquisition has not been shown to close.",
+        "Exact publication time was not supplied."
+      ],
+      "metrics": [
+        {
+          "name": "announced purchase price",
+          "value": 11.75,
+          "units": "USD billion",
+          "as_of": "2026-09-08",
+          "basis": "announced agreement"
+        },
+        {
+          "name": "planned cash financing",
+          "value": 7,
+          "units": "USD billion",
+          "as_of": "2026-09-08",
+          "basis": "announced financing plan"
+        },
+        {
+          "name": "transaction multiple including expected net synergies",
+          "value": 18,
+          "units": "times",
+          "as_of": "2027",
+          "basis": "approximately 2027 EBITDA including expected net synergies"
+        },
+        {
+          "name": "transaction multiple excluding expected net synergies",
+          "value": 26,
+          "units": "times",
+          "as_of": "2027",
+          "basis": "approximately 2027 EBITDA excluding expected net synergies"
+        }
+      ]
+    },
+    {
+      "section": "company_news",
+      "status": "confirmed",
+      "headline": "Archer reports FAA certificate and says Boeing businesses deal is nearing close",
+      "entities": [
+        "Archer Aviation",
+        "Boeing",
+        "Wisk",
+        "Insitu",
+        "SkyGrid",
+        "Anduril"
+      ],
+      "category": "operations and acquisition update",
+      "importance": "high",
+      "summary": "Archer said Midnight received an FAA Market Survey Special Airworthiness Certificate enabling Los Angeles operations in coming weeks. It reported $1.4 billion in liquidity, testing of the Halo/Thunder platform with Anduril, and that its acquisition of Wisk, Insitu and SkyGrid was nearing closing.",
+      "why_it_matters": "The certificate supports Archer's planned Los Angeles activity, while the proposed Boeing businesses transaction could expand its capabilities if completed.",
+      "published_at": "2026-11-09T00:00:00+00:00",
+      "source_ids": [
+        "6d1afe94ab50a815"
+      ],
+      "source_urls": [
+        "https://investors.archer.com/news/news-details/2026/Archer-Announces-Q3-2026-Results-Receives-FAA-Market-Survey-Certificate-Unlocking-LA-Operations-and-Boeing-Deal-Close-Imminent/default.aspx"
+      ],
+      "uncertainties": [
+        "Only a condensed excerpt is supplied.",
+        "The Boeing businesses transaction is not shown to have closed.",
+        "The certificate is not evidence of commercial certification.",
+        "Exact publication time was not supplied."
+      ],
+      "metrics": [
+        {
+          "name": "reported liquidity",
+          "value": 1.4,
+          "units": "USD billion",
+          "as_of": "2026-11-09",
+          "basis": "Archer third-quarter update; liquidity definition not supplied"
+        }
+      ]
+    },
+    {
+      "section": "company_news",
+      "status": "confirmed",
+      "headline": "GE reports stronger third-quarter results and raises annual guidance",
+      "entities": [
+        "GE Aerospace"
+      ],
+      "category": "earnings",
+      "importance": "high",
+      "summary": "For the quarter ended September 30, GE reported $19.0 billion in orders, $14.1 billion in GAAP revenue, $13.3 billion in adjusted revenue, $2.8 billion in GAAP profit and $3.0 billion in adjusted operating profit. It reported higher deliveries and commercial services activity and raised full-year guidance.",
+      "why_it_matters": "The results indicate current demand and operating performance across GE's aerospace business.",
+      "published_at": "2026-10-20T00:00:00+00:00",
+      "source_ids": [
+        "5fb1409f51cb4a1f"
+      ],
+      "source_urls": [
+        "https://www.geaerospace.com/news/press-releases/ge-aerospace-announces-third-quarter-2026-results"
+      ],
+      "uncertainties": [
+        "Only a condensed excerpt is supplied.",
+        "The revised guidance figures and manufacturing yield rates are unavailable.",
+        "Exact publication time was not supplied."
+      ],
+      "metrics": [
+        {
+          "name": "orders",
+          "value": 19,
+          "units": "USD billion",
+          "as_of": "2026-09-30",
+          "basis": "third quarter 2026"
+        },
+        {
+          "name": "GAAP revenue",
+          "value": 14.1,
+          "units": "USD billion",
+          "as_of": "2026-09-30",
+          "basis": "third quarter 2026"
+        },
+        {
+          "name": "adjusted revenue",
+          "value": 13.3,
+          "units": "USD billion",
+          "as_of": "2026-09-30",
+          "basis": "third quarter 2026"
+        },
+        {
+          "name": "GAAP profit",
+          "value": 2.8,
+          "units": "USD billion",
+          "as_of": "2026-09-30",
+          "basis": "third quarter 2026"
+        },
+        {
+          "name": "adjusted operating profit",
+          "value": 3,
+          "units": "USD billion",
+          "as_of": "2026-09-30",
+          "basis": "third quarter 2026"
+        },
+        {
+          "name": "GAAP earnings per share",
+          "value": 2.32,
+          "units": "USD per share",
+          "as_of": "2026-09-30",
+          "basis": "third quarter 2026"
+        },
+        {
+          "name": "adjusted earnings per share",
+          "value": 2.25,
+          "units": "USD per share",
+          "as_of": "2026-09-30",
+          "basis": "third quarter 2026"
+        }
+      ]
+    },
+    {
+      "section": "company_news",
+      "status": "confirmed",
+      "headline": "Kratos wins $33.6 million NASA spacecraft power-conversion subcontract",
+      "entities": [
+        "Kratos Defense",
+        "NASA",
+        "Sierra Lobo"
+      ],
+      "category": "contract",
+      "importance": "high",
+      "summary": "Kratos announced a contract to design, build and deliver a power-conversion system for NASA's Space Reactor-1 Freedom spacecraft as a Sierra Lobo subcontractor. NASA targets a 2028 launch.",
+      "why_it_matters": "The award adds funded work in spacecraft power systems.",
+      "published_at": "2026-10-28T00:00:00+00:00",
+      "source_ids": [
+        "b7fb2f7aaf75bcd5"
+      ],
+      "source_urls": [
+        "https://www.kratosdefense.com/newsroom/kratos-receives-33-6-million-contract-to-provide-power-conversion-system-for-nasas-historic-sr-1-freedom-nuclear-powered-spacecraft"
+      ],
+      "uncertainties": [
+        "Only a condensed excerpt is supplied.",
+        "The 2028 launch is a target, not a completed milestone.",
+        "Exact publication time was not supplied."
+      ],
+      "metrics": [
+        {
+          "name": "contract value",
+          "value": 33.6,
+          "units": "USD million",
+          "as_of": "2026-10-28",
+          "basis": "announced Kratos subcontract"
+        }
+      ]
+    },
+    {
+      "section": "company_news",
+      "status": "confirmed",
+      "headline": "GE receives LM2500 engine orders for two Navy destroyers",
+      "entities": [
+        "GE Aerospace",
+        "US Navy"
+      ],
+      "category": "defense order",
+      "importance": "medium",
+      "summary": "GE announced orders for eight LM2500 marine gas turbines to power two future Flight III Arleigh Burke-class destroyers, with four engines per ship.",
+      "why_it_matters": "The orders extend demand for GE's naval propulsion engines.",
+      "published_at": "2026-11-02T00:00:00+00:00",
+      "source_ids": [
+        "54db6b650e21b56e"
+      ],
+      "source_urls": [
+        "https://www.geaerospace.com/news/press-releases/ge-aerospace-secures-orders-lm2500-marine-gas-turbines-power-next-generation-0"
+      ],
+      "uncertainties": [
+        "Only a condensed excerpt is supplied.",
+        "Order price is unavailable.",
+        "Exact publication time was not supplied."
+      ],
+      "metrics": [
+        {
+          "name": "engines ordered",
+          "value": 8,
+          "units": "engines",
+          "as_of": "2026-11-02",
+          "basis": "announced orders for two destroyers"
+        }
+      ]
+    },
+    {
+      "section": "company_news",
+      "status": "confirmed",
+      "headline": "GE and BETA report hybrid-electric assisted takeoff test",
+      "entities": [
+        "GE Aerospace",
+        "BETA Technologies"
+      ],
+      "category": "technology milestone",
+      "importance": "medium",
+      "summary": "GE and BETA announced a modified Saab 340B test in which electric motors and batteries supplemented power during takeoff. Early observations indicated less noise than gas engines alone.",
+      "why_it_matters": "The test advances GE's work on hybrid-electric propulsion, though commercial readiness remains unestablished.",
+      "published_at": "2026-11-04T00:00:00+00:00",
+      "source_ids": [
+        "cd9b4a941b8e059b"
+      ],
+      "source_urls": [
+        "https://www.geaerospace.com/news/press-releases/ge-aerospace-partners-beta-technologies-worlds-first-hybrid-electric-assisted"
+      ],
+      "uncertainties": [
+        "Only a condensed excerpt is supplied.",
+        "No quantified noise reduction, commercial certification or production yield is supplied.",
+        "Exact publication time was not supplied."
+      ],
+      "metrics": []
+    },
+    {
+      "section": "company_news",
+      "status": "confirmed",
+      "headline": "GE joins consortium proposing KC-135 console modernization",
+      "entities": [
+        "GE Aerospace",
+        "SNC",
+        "BAE Systems",
+        "Collins Aerospace",
+        "US Air Force"
+      ],
+      "category": "partnership and contract opportunity",
+      "importance": "medium",
+      "summary": "The companies announced a consortium to develop a proposed KC-135 Center Console Refresh solution covering avionics, fuel management and autothrottle capability. The described modernization period is 2028–2038.",
+      "why_it_matters": "The effort could create defense modernization work for GE and its partners if selected.",
+      "published_at": "2026-11-05T00:00:00+00:00",
+      "source_ids": [
+        "ac903118e97e1a9f"
+      ],
+      "source_urls": [
+        "https://www.geaerospace.com/news/press-releases/snc-bae-systems-collins-aerospace-ge-aerospace-partner-address-kc-135-center-console"
+      ],
+      "uncertainties": [
+        "Only a condensed excerpt is supplied.",
+        "No contract award or dollar value is established.",
+        "Exact publication time was not supplied."
+      ],
+      "metrics": []
+    },
+    {
+      "section": "company_news",
+      "status": "confirmed",
+      "headline": "Kratos launches portable space-awareness terminal and reports government purchases",
+      "entities": [
+        "Kratos Defense",
+        "US government agencies"
+      ],
+      "category": "product launch",
+      "importance": "medium",
+      "summary": "Kratos announced commercial availability of KnownSpace Recon+, a deployable radio-frequency space-awareness terminal, and said multiple US government agencies had purchased units.",
+      "why_it_matters": "The launch and initial purchases expand Kratos's space-domain-awareness offering beyond fixed gateways.",
+      "published_at": "2026-11-12T00:00:00+00:00",
+      "source_ids": [
+        "41b9aa76e66f31ba"
+      ],
+      "source_urls": [
+        "https://www.kratosdefense.com/newsroom/kratos-introduces-knownspace-recon-portable-terminal-for-space-domain-awareness-anywhere"
+      ],
+      "uncertainties": [
+        "Only a condensed excerpt is supplied.",
+        "Unit count, contract prices and revenue forecasts are unavailable.",
+        "Exact publication time was not supplied."
+      ],
+      "metrics": []
+    },
+    {
+      "section": "company_news",
+      "status": "confirmed",
+      "headline": "Kratos completes requirements review for Space Force ground integration work",
+      "entities": [
+        "Kratos Defense",
+        "US Space Force",
+        "Space Systems Command"
+      ],
+      "category": "program milestone",
+      "importance": "low",
+      "summary": "Kratos announced completion of a System Requirements Review for ground management and integration work in the Resilient Missile Warning and Tracking program.",
+      "why_it_matters": "The review permits continued engineering and integration planning on a tracked defense program.",
+      "published_at": "2026-11-11T00:00:00+00:00",
+      "source_ids": [
+        "1b4cf0754a3552e5"
+      ],
+      "source_urls": [
+        "https://www.kratosdefense.com/newsroom/kratos-completes-srr-supporting-u-s-s-f-sscs-rmwt-ground-management-integration-effort"
+      ],
+      "uncertainties": [
+        "Only a condensed excerpt is supplied.",
+        "The full operational system has not been shown to be delivered.",
+        "Exact publication time was not supplied."
+      ],
+      "metrics": []
+    }
+  ],
+  "explanation": "Nine of ten records qualify; the veterans donation does not materially affect the digest focus. Prior coverage is empty. The CPP item is a historical deal baseline dated September 8, and the supplied records establish no newer CPP update. No supported future-acquisition watchlist candidate is supplied.",
+  "provenance": {
+    "assessed_at": "2026-11-17T18:07:34.604548+00:00",
+    "skill_sha256": "31cdda2c1e176ea9dcc41349b83519d21017da2f5295bf7b62cb1a739cb38d2e",
+    "engine": "codex exec",
+    "executed_at": "2026-11-17T18:06:35.011609+00:00",
+    "mode": "historical"
+  }
+}

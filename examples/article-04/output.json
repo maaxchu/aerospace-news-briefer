@@ -1,0 +1,50 @@
+{
+  "assessments": [
+    {
+      "source_id": "ac903118e97e1a9f",
+      "include": true,
+      "reason": "GE joined a consortium pursuing a significant military aircraft modernization opportunity; no award is established."
+    }
+  ],
+  "items": [
+    {
+      "section": "company_news",
+      "status": "confirmed",
+      "headline": "GE joins consortium proposing KC-135 console modernization",
+      "entities": [
+        "GE Aerospace",
+        "SNC",
+        "BAE Systems",
+        "Collins Aerospace",
+        "US Air Force"
+      ],
+      "category": "partnership and contract opportunity",
+      "importance": "medium",
+      "summary": "The companies announced a consortium to develop a proposed KC-135 Center Console Refresh solution covering avionics, fuel management and autothrottle capability. The described modernization period is 2028–2038.",
+      "why_it_matters": "The effort could create defense modernization work for GE and its partners if selected.",
+      "published_at": "2026-11-05T00:00:00+00:00",
+      "source_ids": [
+        "ac903118e97e1a9f"
+      ],
+      "source_urls": [
+        "https://www.geaerospace.com/news/press-releases/snc-bae-systems-collins-aerospace-ge-aerospace-partner-address-kc-135-center-console"
+      ],
+      "uncertainties": [
+        "Only a condensed excerpt is supplied.",
+        "No contract award or dollar value is established.",
+        "Exact publication time was not supplied."
+      ],
+      "metrics": []
+    }
+  ],
+  "explanation": "GE joined a consortium pursuing a significant military aircraft modernization opportunity; no award is established.",
+  "provenance": {
+    "assessed_at": "2026-11-17T18:07:34.604548+00:00",
+    "skill_sha256": "31cdda2c1e176ea9dcc41349b83519d21017da2f5295bf7b62cb1a739cb38d2e",
+    "engine": "codex exec",
+    "executed_at": "2026-11-17T18:06:35.011609+00:00",
+    "mode": "historical",
+    "original_batch": "verified-real-batch",
+    "evidence_note": "Actual per-record selection extracted from the original batch output; not a separate model invocation."
+  }
+}

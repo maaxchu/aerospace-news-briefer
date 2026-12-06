@@ -1,0 +1,21 @@
+{
+  "articles": [
+    {
+      "id": "54db6b650e21b56e",
+      "title": "GE engine orders for two Navy destroyers",
+      "url": "https://www.geaerospace.com/news/press-releases/ge-aerospace-secures-orders-lm2500-marine-gas-turbines-power-next-generation-0",
+      "source": "GE Aerospace",
+      "published_at": "2026-11-02T00:00:00+00:00",
+      "retrieved_at": "2026-11-17T17:40:33.635878+00:00",
+      "text": "Research summary (paraphrase of the public source, not full article text): GE announced orders for eight LM2500 marine gas turbine engines to power two future US Navy Flight III Arleigh Burke-class destroyers, USS Ray Mabus and USS Robert R. Ingram. Each ship uses four engines. The release emphasizes the existing installed fleet and long-term Navy relationship. The supplied source material gives an engine count but no order price.",
+      "content_extent": "excerpt",
+      "preparation": "Source reviewed through web retrieval; title paraphrased and factual notes condensed by assistant. Historical example, not a fresh-news claim.",
+      "publication_date_precision": "day; midnight is a normalization, exact publication time was not supplied"
+    }
+  ],
+  "feed_errors": [],
+  "date_errors": [],
+  "record_errors": [],
+  "mode": "historical",
+  "batch_context": "Assessed together with nine other real records; original batch is ../verified-real-batch."
+}

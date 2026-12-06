@@ -1,0 +1,128 @@
+{
+  "articles": [
+    {
+      "id": "d2638abd0c34c4ca",
+      "title": "GE Aerospace agreement to acquire CPP",
+      "url": "https://www.geaerospace.com/news/press-releases/ge-aerospace-acquire-consolidated-precision-products-cpp-expanding-mission-critical",
+      "source": "GE Aerospace",
+      "published_at": "2026-09-08T00:00:00+00:00",
+      "retrieved_at": "2026-11-17T17:40:33.635878+00:00",
+      "text": "Research summary (paraphrase of the public source, not full article text): GE announced an agreement to purchase Consolidated Precision Products from Warburg Pincus and Berkshire Partners for $11.75 billion. Its financing plan uses $7 billion cash with the rest funded by new debt. The stated valuation is approximately 18 times 2027 EBITDA including expected net synergies, versus approximately 26 times excluding them. The company expects closing in the second half of 2027, subject to approvals and customary conditions. CPP supplies highly engineered castings. These are announcement terms, not evidence that closing has occurred.",
+      "content_extent": "excerpt",
+      "preparation": "Source reviewed through web retrieval; title paraphrased and factual notes condensed by assistant. Historical example, not a fresh-news claim.",
+      "publication_date_precision": "day; midnight is a normalization, exact publication time was not supplied"
+    },
+    {
+      "id": "6d1afe94ab50a815",
+      "title": "Archer third-quarter update and Boeing businesses transaction",
+      "url": "https://investors.archer.com/news/news-details/2026/Archer-Announces-Q3-2026-Results-Receives-FAA-Market-Survey-Certificate-Unlocking-LA-Operations-and-Boeing-Deal-Close-Imminent/default.aspx",
+      "source": "Archer Aviation",
+      "published_at": "2026-11-09T00:00:00+00:00",
+      "retrieved_at": "2026-11-17T17:40:33.635878+00:00",
+      "text": "Research summary (paraphrase of the public source, not full article text): Archer reported third-quarter 2026 operating and financial results. The company says Midnight received an FAA Market Survey Special Airworthiness Certificate enabling operations in Los Angeles in coming weeks as it prepares for eIPP and LA28. Its acquisition of Boeing businesses Wisk, Insitu and SkyGrid was nearing closing. The update also reports testing for the Halo/Thunder hybrid autonomous platform with Anduril, a Formula 1 partnership and $1.4 billion liquidity. The announcement does not establish that the Boeing transaction had closed.",
+      "content_extent": "excerpt",
+      "preparation": "Source reviewed through web retrieval; title paraphrased and factual notes condensed by assistant. Historical example, not a fresh-news claim.",
+      "publication_date_precision": "day; midnight is a normalization, exact publication time was not supplied"
+    },
+    {
+      "id": "eb5a3aa903174db2",
+      "title": "GE donations for veterans",
+      "url": "https://www.geaerospace.com/news/press-releases/ge-aerospace-announces-1m-support-veteran-causes",
+      "source": "GE Aerospace",
+      "published_at": "2026-11-09T00:00:00+00:00",
+      "retrieved_at": "2026-11-17T17:40:33.635878+00:00",
+      "text": "Research summary (paraphrase of the public source, not full article text): GE announced more than $1 million in donations to organizations supporting veterans in the United States and United Kingdom. Its employees are also volunteering. Named causes include lodging, employment assistance and housing. This is a philanthropy announcement, not an acquisition, major commercial order or new technical milestone.",
+      "content_extent": "excerpt",
+      "preparation": "Source reviewed through web retrieval; title paraphrased and factual notes condensed by assistant. Historical example, not a fresh-news claim.",
+      "publication_date_precision": "day; midnight is a normalization, exact publication time was not supplied"
+    },
+    {
+      "id": "ac903118e97e1a9f",
+      "title": "Consortium proposes KC-135 modernization",
+      "url": "https://www.geaerospace.com/news/press-releases/snc-bae-systems-collins-aerospace-ge-aerospace-partner-address-kc-135-center-console",
+      "source": "GE Aerospace",
+      "published_at": "2026-11-05T00:00:00+00:00",
+      "retrieved_at": "2026-11-17T17:40:33.635878+00:00",
+      "text": "Research summary (paraphrase of the public source, not full article text): SNC, BAE Systems, Collins Aerospace and GE Aerospace announced a consortium to develop a modernization solution for the US Air Force KC-135 Center Console Refresh effort. Its proposed scope includes avionics, fuel management and autothrottle capability. The announcement describes a modernization effort expected between 2028 and 2038. It does not establish an acquisition of any consortium member or give the consortium a contract dollar value.",
+      "content_extent": "excerpt",
+      "preparation": "Source reviewed through web retrieval; title paraphrased and factual notes condensed by assistant. Historical example, not a fresh-news claim.",
+      "publication_date_precision": "day; midnight is a normalization, exact publication time was not supplied"
+    },
+    {
+      "id": "cd9b4a941b8e059b",
+      "title": "GE and BETA hybrid-electric takeoff test",
+      "url": "https://www.geaerospace.com/news/press-releases/ge-aerospace-partners-beta-technologies-worlds-first-hybrid-electric-assisted",
+      "source": "GE Aerospace",
+      "published_at": "2026-11-04T00:00:00+00:00",
+      "retrieved_at": "2026-11-17T17:40:33.635878+00:00",
+      "text": "Research summary (paraphrase of the public source, not full article text): GE Aerospace and BETA Technologies announced a hybrid-electric assisted takeoff milestone with a modified Saab 340B. A conventional CT7 engine operated on one side and an integrated hybrid-electric propulsion system on the other. Electric motors and batteries supplemented power during takeoff. Early observations indicated less noise than gas engines alone. Earlier tests included electrical assistance during climb and cruise. These are test observations and technology development, not commercial certification or production-yield measurements.",
+      "content_extent": "excerpt",
+      "preparation": "Source reviewed through web retrieval; title paraphrased and factual notes condensed by assistant. Historical example, not a fresh-news claim.",
+      "publication_date_precision": "day; midnight is a normalization, exact publication time was not supplied"
+    },
+    {
+      "id": "54db6b650e21b56e",
+      "title": "GE engine orders for two Navy destroyers",
+      "url": "https://www.geaerospace.com/news/press-releases/ge-aerospace-secures-orders-lm2500-marine-gas-turbines-power-next-generation-0",
+      "source": "GE Aerospace",
+      "published_at": "2026-11-02T00:00:00+00:00",
+      "retrieved_at": "2026-11-17T17:40:33.635878+00:00",
+      "text": "Research summary (paraphrase of the public source, not full article text): GE announced orders for eight LM2500 marine gas turbine engines to power two future US Navy Flight III Arleigh Burke-class destroyers, USS Ray Mabus and USS Robert R. Ingram. Each ship uses four engines. The release emphasizes the existing installed fleet and long-term Navy relationship. The supplied source material gives an engine count but no order price.",
+      "content_extent": "excerpt",
+      "preparation": "Source reviewed through web retrieval; title paraphrased and factual notes condensed by assistant. Historical example, not a fresh-news claim.",
+      "publication_date_precision": "day; midnight is a normalization, exact publication time was not supplied"
+    },
+    {
+      "id": "5fb1409f51cb4a1f",
+      "title": "GE third-quarter 2026 results",
+      "url": "https://www.geaerospace.com/news/press-releases/ge-aerospace-announces-third-quarter-2026-results",
+      "source": "GE Aerospace",
+      "published_at": "2026-10-20T00:00:00+00:00",
+      "retrieved_at": "2026-11-17T17:40:33.635878+00:00",
+      "text": "Research summary (paraphrase of the public source, not full article text): For the quarter ending September 30, 2026, GE reported $19.0 billion orders, $14.1 billion GAAP revenue and $13.3 billion adjusted revenue. GAAP profit was $2.8 billion and adjusted operating profit $3.0 billion. GAAP EPS was $2.32 and adjusted EPS $2.25. The company reported rising deliveries and commercial services activity and raised full-year guidance. Increased engine deliveries describe output growth; they are not, by themselves, a manufacturing yield rate.",
+      "content_extent": "excerpt",
+      "preparation": "Source reviewed through web retrieval; title paraphrased and factual notes condensed by assistant. Historical example, not a fresh-news claim.",
+      "publication_date_precision": "day; midnight is a normalization, exact publication time was not supplied"
+    },
+    {
+      "id": "41b9aa76e66f31ba",
+      "title": "Kratos portable space-awareness terminal launch",
+      "url": "https://www.kratosdefense.com/newsroom/kratos-introduces-knownspace-recon-portable-terminal-for-space-domain-awareness-anywhere",
+      "source": "Kratos Defense",
+      "published_at": "2026-11-12T00:00:00+00:00",
+      "retrieved_at": "2026-11-17T17:40:33.635878+00:00",
+      "text": "Research summary (paraphrase of the public source, not full article text): Kratos announced KnownSpace Recon+, a portable terminal combining multiple radio-frequency space-domain-awareness capabilities. The product is commercially available and the company says multiple US government agencies have purchased units. It allows signal detection and characterization in a deployable system rather than requiring a fixed gateway. The supplied material includes neither contract prices nor revenue forecasts.",
+      "content_extent": "excerpt",
+      "preparation": "Source reviewed through web retrieval; title paraphrased and factual notes condensed by assistant. Historical example, not a fresh-news claim.",
+      "publication_date_precision": "day; midnight is a normalization, exact publication time was not supplied"
+    },
+    {
+      "id": "1b4cf0754a3552e5",
+      "title": "Kratos systems requirements milestone",
+      "url": "https://www.kratosdefense.com/newsroom/kratos-completes-srr-supporting-u-s-s-f-sscs-rmwt-ground-management-integration-effort",
+      "source": "Kratos Defense",
+      "published_at": "2026-11-11T00:00:00+00:00",
+      "retrieved_at": "2026-11-17T17:40:33.635878+00:00",
+      "text": "Research summary (paraphrase of the public source, not full article text): Kratos announced completion of a System Requirements Review for the US Space Force Space Systems Command Ground Management and Integration effort in the Resilient Missile Warning and Tracking program. It describes digital engineering and model-based systems engineering support. The milestone enables continued engineering and integration planning; it is not an announcement that the complete operational system has been delivered.",
+      "content_extent": "excerpt",
+      "preparation": "Source reviewed through web retrieval; title paraphrased and factual notes condensed by assistant. Historical example, not a fresh-news claim.",
+      "publication_date_precision": "day; midnight is a normalization, exact publication time was not supplied"
+    },
+    {
+      "id": "b7fb2f7aaf75bcd5",
+      "title": "Kratos NASA spacecraft power-conversion subcontract",
+      "url": "https://www.kratosdefense.com/newsroom/kratos-receives-33-6-million-contract-to-provide-power-conversion-system-for-nasas-historic-sr-1-freedom-nuclear-powered-spacecraft",
+      "source": "Kratos Defense",
+      "published_at": "2026-10-28T00:00:00+00:00",
+      "retrieved_at": "2026-11-17T17:40:33.635878+00:00",
+      "text": "Research summary (paraphrase of the public source, not full article text): Kratos announced a $33.6 million contract to design, build and deliver a power-conversion system for NASA Space Reactor-1 Freedom. It will work as a subcontractor to Sierra Lobo under the NASA SpaceDOC III contract. NASA targets a 2028 launch for this nuclear-fission-powered interplanetary spacecraft. Targeted launch timing is prospective rather than proof of completion.",
+      "content_extent": "excerpt",
+      "preparation": "Source reviewed through web retrieval; title paraphrased and factual notes condensed by assistant. Historical example, not a fresh-news claim.",
+      "publication_date_precision": "day; midnight is a normalization, exact publication time was not supplied"
+    }
+  ],
+  "feed_errors": [],
+  "date_errors": [],
+  "mode": "historical",
+  "record_errors": []
+}

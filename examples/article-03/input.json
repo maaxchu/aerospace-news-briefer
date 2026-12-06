@@ -1,0 +1,21 @@
+{
+  "articles": [
+    {
+      "id": "eb5a3aa903174db2",
+      "title": "GE donations for veterans",
+      "url": "https://www.geaerospace.com/news/press-releases/ge-aerospace-announces-1m-support-veteran-causes",
+      "source": "GE Aerospace",
+      "published_at": "2026-11-09T00:00:00+00:00",
+      "retrieved_at": "2026-11-17T17:40:33.635878+00:00",
+      "text": "Research summary (paraphrase of the public source, not full article text): GE announced more than $1 million in donations to organizations supporting veterans in the United States and United Kingdom. Its employees are also volunteering. Named causes include lodging, employment assistance and housing. This is a philanthropy announcement, not an acquisition, major commercial order or new technical milestone.",
+      "content_extent": "excerpt",
+      "preparation": "Source reviewed through web retrieval; title paraphrased and factual notes condensed by assistant. Historical example, not a fresh-news claim.",
+      "publication_date_precision": "day; midnight is a normalization, exact publication time was not supplied"
+    }
+  ],
+  "feed_errors": [],
+  "date_errors": [],
+  "record_errors": [],
+  "mode": "historical",
+  "batch_context": "Assessed together with nine other real records; original batch is ../verified-real-batch."
+}

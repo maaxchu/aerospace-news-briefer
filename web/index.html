@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10282c">
+  <title>Market Briefing</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <div>
+        <p class="sector">Industrials · Aerospace · Defense</p>
+        <a class="site-title" href="#/general">Market Briefing</a>
+      </div>
+      <div class="edition" role="status" aria-atomic="true">
+        <span class="edition-label"><span class="edition-dot" aria-hidden="true"></span>Latest saved digest</span>
+        <time class="edition-date" id="edition-date" hidden></time>
+        <p class="edition-meta" id="edition-generated" hidden></p>
+        <p class="edition-meta" id="edition-status">Checking for a saved digest…</p>
+      </div>
+    </div>
+    <nav class="navigation" aria-label="Dashboard">
+      <div class="shell nav-links">
+        <a href="#/general">General News</a>
+        <a href="#/company-news">Company News</a>
+        <a href="#/acquisitions">Acquisitions</a>
+        <a href="#/portfolio">Portfolio</a>
+      </div>
+    </nav>
+  </header>
+  <main class="shell main-content" id="main-content" tabindex="-1">
+    <div id="dashboard-refresh"></div>
+    <div id="view">
+      <p class="state-panel" role="status">Loading dashboard…</p>
+    </div>
+    <noscript><p class="state-panel">Enable JavaScript to view the saved digest and watchlist.</p></noscript>
+  </main>
+</body>
+</html>

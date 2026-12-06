@@ -1,0 +1,21 @@
+{
+  "articles": [
+    {
+      "id": "1b4cf0754a3552e5",
+      "title": "Kratos systems requirements milestone",
+      "url": "https://www.kratosdefense.com/newsroom/kratos-completes-srr-supporting-u-s-s-f-sscs-rmwt-ground-management-integration-effort",
+      "source": "Kratos Defense",
+      "published_at": "2026-11-11T00:00:00+00:00",
+      "retrieved_at": "2026-11-17T17:40:33.635878+00:00",
+      "text": "Research summary (paraphrase of the public source, not full article text): Kratos announced completion of a System Requirements Review for the US Space Force Space Systems Command Ground Management and Integration effort in the Resilient Missile Warning and Tracking program. It describes digital engineering and model-based systems engineering support. The milestone enables continued engineering and integration planning; it is not an announcement that the complete operational system has been delivered.",
+      "content_extent": "excerpt",
+      "preparation": "Source reviewed through web retrieval; title paraphrased and factual notes condensed by assistant. Historical example, not a fresh-news claim.",
+      "publication_date_precision": "day; midnight is a normalization, exact publication time was not supplied"
+    }
+  ],
+  "feed_errors": [],
+  "date_errors": [],
+  "record_errors": [],
+  "mode": "historical",
+  "batch_context": "Assessed together with nine other real records; original batch is ../verified-real-batch."
+}

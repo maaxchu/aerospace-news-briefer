@@ -1,0 +1,21 @@
+{
+  "articles": [
+    {
+      "id": "5fb1409f51cb4a1f",
+      "title": "GE third-quarter 2026 results",
+      "url": "https://www.geaerospace.com/news/press-releases/ge-aerospace-announces-third-quarter-2026-results",
+      "source": "GE Aerospace",
+      "published_at": "2026-10-20T00:00:00+00:00",
+      "retrieved_at": "2026-11-17T17:40:33.635878+00:00",
+      "text": "Research summary (paraphrase of the public source, not full article text): For the quarter ending September 30, 2026, GE reported $19.0 billion orders, $14.1 billion GAAP revenue and $13.3 billion adjusted revenue. GAAP profit was $2.8 billion and adjusted operating profit $3.0 billion. GAAP EPS was $2.32 and adjusted EPS $2.25. The company reported rising deliveries and commercial services activity and raised full-year guidance. Increased engine deliveries describe output growth; they are not, by themselves, a manufacturing yield rate.",
+      "content_extent": "excerpt",
+      "preparation": "Source reviewed through web retrieval; title paraphrased and factual notes condensed by assistant. Historical example, not a fresh-news claim.",
+      "publication_date_precision": "day; midnight is a normalization, exact publication time was not supplied"
+    }
+  ],
+  "feed_errors": [],
+  "date_errors": [],
+  "record_errors": [],
+  "mode": "historical",
+  "batch_context": "Assessed together with nine other real records; original batch is ../verified-real-batch."
+}

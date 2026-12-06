@@ -1,0 +1,35 @@
+{
+  "mode": "live",
+  "feeds": [
+    {
+      "name": "Archer Aviation",
+      "url": "https://news.google.com/rss/search?q=%22Archer+Aviation%22+%28transaction+OR+financing+OR+contract+OR+partnership+OR+technology+OR+advance%29+when%3A2d&hl=en-US&gl=US&ceid=US%3Aen",
+      "content_extent": "excerpt"
+    },
+    {
+      "name": "Kratos Defense",
+      "url": "https://news.google.com/rss/search?q=%22Kratos+Defense%22+%28transaction+OR+acquisition+OR+contract+OR+investment+OR+technology+OR+advance%29+when%3A2d&hl=en-US&gl=US&ceid=US%3Aen",
+      "content_extent": "excerpt"
+    },
+    {
+      "name": "GE Aerospace",
+      "url": "https://news.google.com/rss/search?q=%22GE+Aerospace%22+%28transaction+OR+acquisition+OR+merger+OR+investment+OR+contract+OR+partnership+OR+technology%29+when%3A2d&hl=en-US&gl=US&ceid=US%3Aen",
+      "content_extent": "excerpt"
+    },
+    {
+      "name": "GE Aerospace CPP deal watch",
+      "url": "https://news.google.com/rss/search?q=%22GE+Aerospace%22+%22Consolidated+Precision+Products%22+%28acquisition+OR+financing+OR+regulatory+OR+closing+OR+integration%29+when%3A2d&hl=en-US&gl=US&ceid=US%3Aen",
+      "content_extent": "excerpt"
+    },
+    {
+      "name": "Industrials acquisition watch",
+      "url": "https://news.google.com/rss/search?q=%28industrials+OR+aerospace+OR+defense%29+%28acquisition+OR+merger+OR+%22strategic+review%22+OR+%22sale+process%22+OR+%22joint+venture%22%29+when%3A2d&hl=en-US&gl=US&ceid=US%3Aen",
+      "content_extent": "excerpt"
+    },
+    {
+      "name": "Industry advances and yields",
+      "url": "https://news.google.com/rss/search?q=%28industrials+OR+aerospace+OR+defense%29+%28%22technological+advance%22+OR+%22production+yield%22+OR+%22debt+yield%22+OR+%22dividend+yield%22+OR+%22valuation+multiple%22%29+when%3A2d&hl=en-US&gl=US&ceid=US%3Aen",
+      "content_extent": "excerpt"
+    }
+  ]
+}

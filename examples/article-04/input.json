@@ -1,0 +1,21 @@
+{
+  "articles": [
+    {
+      "id": "ac903118e97e1a9f",
+      "title": "Consortium proposes KC-135 modernization",
+      "url": "https://www.geaerospace.com/news/press-releases/snc-bae-systems-collins-aerospace-ge-aerospace-partner-address-kc-135-center-console",
+      "source": "GE Aerospace",
+      "published_at": "2026-11-05T00:00:00+00:00",
+      "retrieved_at": "2026-11-17T17:40:33.635878+00:00",
+      "text": "Research summary (paraphrase of the public source, not full article text): SNC, BAE Systems, Collins Aerospace and GE Aerospace announced a consortium to develop a modernization solution for the US Air Force KC-135 Center Console Refresh effort. Its proposed scope includes avionics, fuel management and autothrottle capability. The announcement describes a modernization effort expected between 2028 and 2038. It does not establish an acquisition of any consortium member or give the consortium a contract dollar value.",
+      "content_extent": "excerpt",
+      "preparation": "Source reviewed through web retrieval; title paraphrased and factual notes condensed by assistant. Historical example, not a fresh-news claim.",
+      "publication_date_precision": "day; midnight is a normalization, exact publication time was not supplied"
+    }
+  ],
+  "feed_errors": [],
+  "date_errors": [],
+  "record_errors": [],
+  "mode": "historical",
+  "batch_context": "Assessed together with nine other real records; original batch is ../verified-real-batch."
+}

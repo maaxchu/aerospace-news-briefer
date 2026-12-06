@@ -1,0 +1,48 @@
+{
+  "assessments": [
+    {
+      "source_id": "1b4cf0754a3552e5",
+      "include": true,
+      "reason": "The requirements review advances Kratos's work on a Space Force program, though it is an early engineering milestone."
+    }
+  ],
+  "items": [
+    {
+      "section": "company_news",
+      "status": "confirmed",
+      "headline": "Kratos completes requirements review for Space Force ground integration work",
+      "entities": [
+        "Kratos Defense",
+        "US Space Force",
+        "Space Systems Command"
+      ],
+      "category": "program milestone",
+      "importance": "low",
+      "summary": "Kratos announced completion of a System Requirements Review for ground management and integration work in the Resilient Missile Warning and Tracking program.",
+      "why_it_matters": "The review permits continued engineering and integration planning on a tracked defense program.",
+      "published_at": "2026-11-11T00:00:00+00:00",
+      "source_ids": [
+        "1b4cf0754a3552e5"
+      ],
+      "source_urls": [
+        "https://www.kratosdefense.com/newsroom/kratos-completes-srr-supporting-u-s-s-f-sscs-rmwt-ground-management-integration-effort"
+      ],
+      "uncertainties": [
+        "Only a condensed excerpt is supplied.",
+        "The full operational system has not been shown to be delivered.",
+        "Exact publication time was not supplied."
+      ],
+      "metrics": []
+    }
+  ],
+  "explanation": "The requirements review advances Kratos's work on a Space Force program, though it is an early engineering milestone.",
+  "provenance": {
+    "assessed_at": "2026-11-17T18:07:34.604548+00:00",
+    "skill_sha256": "31cdda2c1e176ea9dcc41349b83519d21017da2f5295bf7b62cb1a739cb38d2e",
+    "engine": "codex exec",
+    "executed_at": "2026-11-17T18:06:35.011609+00:00",
+    "mode": "historical",
+    "original_batch": "verified-real-batch",
+    "evidence_note": "Actual per-record selection extracted from the original batch output; not a separate model invocation."
+  }
+}

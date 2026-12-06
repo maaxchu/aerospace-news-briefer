@@ -1,0 +1,78 @@
+{
+  "assessments": [
+    {
+      "source_id": "d2638abd0c34c4ca",
+      "include": true,
+      "reason": "Establishes the announced GE Aerospace–CPP deal terms and closing conditions for the dedicated watch section. The September announcement is historical; no later deal update is supplied."
+    }
+  ],
+  "items": [
+    {
+      "section": "cpp_watch",
+      "status": "confirmed",
+      "headline": "GE Aerospace announced agreement to acquire CPP; no newer deal update supplied",
+      "entities": [
+        "GE Aerospace",
+        "Consolidated Precision Products",
+        "Warburg Pincus",
+        "Berkshire Partners"
+      ],
+      "category": "acquisition agreement",
+      "importance": "high",
+      "summary": "On September 8, GE Aerospace announced an agreement to buy CPP for $11.75 billion, with $7 billion of cash and the balance funded by new debt. Closing was expected in the second half of 2027, subject to approvals and customary conditions. The supplied records contain no subsequent financing, approval, timing, terms or integration update.",
+      "why_it_matters": "CPP's engineered castings would expand GE's aerospace supply capabilities if the transaction closes.",
+      "published_at": "2026-09-08T00:00:00+00:00",
+      "source_ids": [
+        "d2638abd0c34c4ca"
+      ],
+      "source_urls": [
+        "https://www.geaerospace.com/news/press-releases/ge-aerospace-acquire-consolidated-precision-products-cpp-expanding-mission-critical"
+      ],
+      "uncertainties": [
+        "Only a condensed excerpt is supplied.",
+        "The acquisition has not been shown to close.",
+        "Exact publication time was not supplied."
+      ],
+      "metrics": [
+        {
+          "name": "announced purchase price",
+          "value": 11.75,
+          "units": "USD billion",
+          "as_of": "2026-09-08",
+          "basis": "announced agreement"
+        },
+        {
+          "name": "planned cash financing",
+          "value": 7,
+          "units": "USD billion",
+          "as_of": "2026-09-08",
+          "basis": "announced financing plan"
+        },
+        {
+          "name": "transaction multiple including expected net synergies",
+          "value": 18,
+          "units": "times",
+          "as_of": "2027",
+          "basis": "approximately 2027 EBITDA including expected net synergies"
+        },
+        {
+          "name": "transaction multiple excluding expected net synergies",
+          "value": 26,
+          "units": "times",
+          "as_of": "2027",
+          "basis": "approximately 2027 EBITDA excluding expected net synergies"
+        }
+      ]
+    }
+  ],
+  "explanation": "Establishes the announced GE Aerospace–CPP deal terms and closing conditions for the dedicated watch section. The September announcement is historical; no later deal update is supplied.",
+  "provenance": {
+    "assessed_at": "2026-11-17T18:07:34.604548+00:00",
+    "skill_sha256": "31cdda2c1e176ea9dcc41349b83519d21017da2f5295bf7b62cb1a739cb38d2e",
+    "engine": "codex exec",
+    "executed_at": "2026-11-17T18:06:35.011609+00:00",
+    "mode": "historical",
+    "original_batch": "verified-real-batch",
+    "evidence_note": "Actual per-record selection extracted from the original batch output; not a separate model invocation."
+  }
+}

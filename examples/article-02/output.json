@@ -1,0 +1,60 @@
+{
+  "assessments": [
+    {
+      "source_id": "6d1afe94ab50a815",
+      "include": true,
+      "reason": "Archer reported an FAA certificate, near-term Los Angeles plans, liquidity and a Boeing businesses transaction nearing closing."
+    }
+  ],
+  "items": [
+    {
+      "section": "company_news",
+      "status": "confirmed",
+      "headline": "Archer reports FAA certificate and says Boeing businesses deal is nearing close",
+      "entities": [
+        "Archer Aviation",
+        "Boeing",
+        "Wisk",
+        "Insitu",
+        "SkyGrid",
+        "Anduril"
+      ],
+      "category": "operations and acquisition update",
+      "importance": "high",
+      "summary": "Archer said Midnight received an FAA Market Survey Special Airworthiness Certificate enabling Los Angeles operations in coming weeks. It reported $1.4 billion in liquidity, testing of the Halo/Thunder platform with Anduril, and that its acquisition of Wisk, Insitu and SkyGrid was nearing closing.",
+      "why_it_matters": "The certificate supports Archer's planned Los Angeles activity, while the proposed Boeing businesses transaction could expand its capabilities if completed.",
+      "published_at": "2026-11-09T00:00:00+00:00",
+      "source_ids": [
+        "6d1afe94ab50a815"
+      ],
+      "source_urls": [
+        "https://investors.archer.com/news/news-details/2026/Archer-Announces-Q3-2026-Results-Receives-FAA-Market-Survey-Certificate-Unlocking-LA-Operations-and-Boeing-Deal-Close-Imminent/default.aspx"
+      ],
+      "uncertainties": [
+        "Only a condensed excerpt is supplied.",
+        "The Boeing businesses transaction is not shown to have closed.",
+        "The certificate is not evidence of commercial certification.",
+        "Exact publication time was not supplied."
+      ],
+      "metrics": [
+        {
+          "name": "reported liquidity",
+          "value": 1.4,
+          "units": "USD billion",
+          "as_of": "2026-11-09",
+          "basis": "Archer third-quarter update; liquidity definition not supplied"
+        }
+      ]
+    }
+  ],
+  "explanation": "Archer reported an FAA certificate, near-term Los Angeles plans, liquidity and a Boeing businesses transaction nearing closing.",
+  "provenance": {
+    "assessed_at": "2026-11-17T18:07:34.604548+00:00",
+    "skill_sha256": "31cdda2c1e176ea9dcc41349b83519d21017da2f5295bf7b62cb1a739cb38d2e",
+    "engine": "codex exec",
+    "executed_at": "2026-11-17T18:06:35.011609+00:00",
+    "mode": "historical",
+    "original_batch": "verified-real-batch",
+    "evidence_note": "Actual per-record selection extracted from the original batch output; not a separate model invocation."
+  }
+}

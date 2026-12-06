@@ -1,7 +1,7 @@
 """Exercise the dashboard and shared data with a real loopback server and temp files."""
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import redirect_stderr
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from http.client import HTTPConnection
 from io import StringIO
 import json
@@ -155,6 +155,34 @@ class DashboardClassificationTests(TemporaryProject):
                          [('general', None), ('general', None), ('acquisitions', 'active'),
                           ('acquisitions', 'active'), ('acquisitions', 'active'),
                           ('acquisitions', 'potential')])
+
+
+class WeeklyRecapTests(TemporaryProject):
+    def test_coverage_ranking_and_current_watchlist(self):
+        story = dict(selection()['items'][0], entities=['GE Aerospace'],
+                     source_urls=['https://example.com/ge'])
+        high = dict(story, headline='High at cutoff', importance='high')
+        today = dict(story, headline='Today', importance='medium')
+        self.publish('2026-11-12', [high])
+        self.publish('2026-11-13', [high])
+        self.publish('2026-11-17', [])
+        self.publish('2026-11-19', [today, dict(today, headline='Unwatched', entities=['Other'])])
+        self.publish('2026-11-20', [high])
+        self.write_json(state_dir(self.project) / 'runs/2026-11-18/output.json', {'items': []})
+
+        with patch('dashboard.datetime') as clock:
+            clock.now.return_value = datetime(2026, 11, 19, 12)
+            recap = _state(self.project)['weekly_recap']
+            remove_company(self.project, 'NYSE:GE')
+            updated = _state(self.project)['weekly_recap']
+
+        self.assertEqual((recap['start_date'], recap['end_date'], recap['covered_days']),
+                         ('2026-11-13', '2026-11-19', 3))
+        groups = {group['company']['symbol']: group['stories'] for group in recap['groups']}
+        self.assertEqual([item['headline'] for item in groups['NYSE:GE']], ['High at cutoff', 'Today'])
+        self.assertEqual(groups['NYSE:GE'][0]['source_urls'], story['source_urls'])
+        self.assertEqual(groups['NYSE:ACHR'], [])
+        self.assertNotIn('NYSE:GE', [group['company']['symbol'] for group in updated['groups']])
 
 
 class DashboardTests(TemporaryProject):

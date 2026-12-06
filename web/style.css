@@ -286,7 +286,7 @@ button[disabled] { cursor: wait; opacity: .62; }
   .masthead-inner { display: grid; min-height: 0; padding-block: 1.55rem; }
   .edition { min-width: 0; padding: .65rem .8rem; }
   .site-title { font-size: clamp(2.55rem, 10vw, 3.85rem); }
-  .nav-links { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+  .nav-links { width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; }
   .nav-links a { min-height: 3.1rem; padding: .4rem .25rem .3rem; text-align: center; font-size: .8rem; }
   .main-content { padding-top: 1.6rem; }
   .page-heading { display: block; margin-bottom: 1.05rem; padding-bottom: .95rem; }

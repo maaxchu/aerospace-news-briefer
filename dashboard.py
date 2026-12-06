@@ -45,14 +45,24 @@ def _state(project):
     companies = load_watchlist(project)
     data = state_dir(project)
     items = []
+    now = datetime.now(EASTERN)
+    recap_end = now.date()
+    recap_start = recap_end - timedelta(days=6)
+    covered_days = 0
+    recap_stories = []
     latest_date = generated_at = None
     saved = 0
     # A run's output is published only when its corresponding digest exists.
     for digest in sorted((data / 'digests').glob('????-??-??.md'), reverse=True):
         day = digest.stem
         try:
-            date.fromisoformat(day)
+            digest_date = date.fromisoformat(day)
         except ValueError:
+            continue
+        in_recap = recap_start <= digest_date <= recap_end
+        if saved >= 30 and not in_recap:
+            if digest_date < recap_start:
+                break
             continue
         try:
             output = json.loads((data / 'runs' / day / 'output.json').read_text(encoding='utf-8'))
@@ -61,6 +71,8 @@ def _state(project):
         executed_at = output.get('provenance', {}).get('executed_at')
         if latest_date is None:
             latest_date, generated_at = day, executed_at
+        if in_recap:
+            covered_days += 1
         for index, item in enumerate(output['items'], 1):
             group = _acquisition_group(item)
             category = ('acquisitions' if group else
@@ -70,11 +82,24 @@ def _state(project):
                          executed_at=executed_at)
             if group:
                 story['acquisition_group'] = group
-            items.append(story)
+            if saved < 30:
+                items.append(story)
+            if in_recap:
+                recap_stories.append(story)
         saved += 1
-        if saved == 30:
-            break
-    now = datetime.now(EASTERN)
+    importance_order = {'high': 0, 'medium': 1, 'low': 2}
+    recap_stories.sort(key=lambda story: importance_order.get(story.get('importance'), 3))
+    weekly_recap = {
+        'start_date': recap_start.isoformat(),
+        'end_date': recap_end.isoformat(),
+        'covered_days': covered_days,
+        'groups': [
+            {'company': company, 'stories': [
+                story for story in recap_stories if company['symbol'] in story['company_symbols']
+            ][:5]}
+            for company in companies
+        ],
+    }
     expected = now.date() if now.hour >= 9 else now.date() - timedelta(days=1)
     if latest_date is None:
         status = 'No daily digest has been saved yet.'
@@ -83,7 +108,7 @@ def _state(project):
     else:
         status = 'Viewing the latest saved daily digest.'
     return {'watchlist': companies, 'items': items, 'latest_date': latest_date,
-            'generated_at': generated_at, 'status': status}
+            'generated_at': generated_at, 'status': status, 'weekly_recap': weekly_recap}
 
 
 def create_server(project: Path, port: int = 8765) -> ThreadingHTTPServer:

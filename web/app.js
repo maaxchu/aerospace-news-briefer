@@ -4,6 +4,7 @@ const pages = {
   general: ['General News', 'Sector developments across industrials, aerospace and defense.'],
   'company-news': ['Company News', 'Business updates from saved digests. Use the company filter to follow a single name.'],
   acquisitions: ['Acquisitions', 'Follow the GE Aerospace–CPP transaction and other deals at different stages of evidence.'],
+  'weekly-recap': ['Weekly Recap'],
   portfolio: ['Portfolio', 'Manage the companies covered in your daily briefing. Open a company for market data and saved news.'],
 };
 const evidenceLabels = new Map([
@@ -307,6 +308,25 @@ function dealSections(stories) {
     sections.append(section);
   }
   return sections;
+}
+
+function renderWeeklyRecap() {
+  const recap = state.weekly_recap;
+  const dates = displayDate(recap.start_date) + ' to ' + displayDate(recap.end_date);
+  view.append(pageHeading('Weekly Recap', dates + ' · ' + recap.covered_days + ' of 7 daily briefings saved'));
+  if (!recap.groups.length) {
+    view.append(statePanel('Your watchlist is empty', 'Add a company in Portfolio to see its recap.'));
+    return;
+  }
+  const sections = element('div', 'stack');
+  for (const { company, stories } of recap.groups) {
+    const section = element('section');
+    const companyStories = stories.map(story => ({ ...story, id: company.symbol + '-' + story.id }));
+    section.append(sectionHeading(company.name), storyList(companyStories, 'No saved stories for this company',
+      'Stories appear here when a saved briefing in this date range covers the company.'));
+    sections.append(section);
+  }
+  view.append(sections);
 }
 
 function renderNews(page) {
@@ -690,6 +710,8 @@ function renderRoute(focus = false) {
       : statePanel('Loading dashboard…', '', { loading: true }));
   } else if (page === 'company') {
     renderCompany(symbol, signal, focus);
+  } else if (page === 'weekly-recap') {
+    renderWeeklyRecap();
   } else if (page === 'portfolio') {
     renderPortfolio(signal);
   } else {

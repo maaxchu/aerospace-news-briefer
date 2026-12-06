@@ -61,6 +61,13 @@ load, use the provider links on the company page. The dashboard shows the latest
 saved digest date and flags when a newer digest is due. To diagnose a failed run,
 check the failure and scheduler logs below.
 
+## Weekly Watchlist Recap
+
+Open **Weekly Recap** in the local dashboard to see up to five saved stories per
+watched company from today and the previous six Eastern calendar days. The tab
+shows how many of the seven days have saved briefings and keeps the original
+source links on each story.
+
 To check prerequisites or run the live digest manually:
 
 ```sh

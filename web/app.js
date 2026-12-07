@@ -5,6 +5,7 @@ const pages = {
   'company-news': ['Company News', 'Business updates from saved digests. Use the company filter to follow a single name.'],
   acquisitions: ['Acquisitions', 'Follow the GE Aerospace–CPP transaction and other deals at different stages of evidence.'],
   'weekly-recap': ['Weekly Recap'],
+  'saved-stories': ['Saved Stories'],
   portfolio: ['Portfolio', 'Manage the companies covered in your daily briefing. Open a company for market data and saved news.'],
 };
 const evidenceLabels = new Map([
@@ -19,6 +20,7 @@ const dealGroups = [
   ['active', 'Other active deals', 'Confirmed announcements and updates on other transactions.'],
   ['potential', 'Potential acquisitions', 'Possible deals, from official processes and reported talks to speculation and hypotheses.'],
 ];
+const bookmarkKey = 'market-briefing.saved-stories.v1';
 const widgetBase = 'https://s3.tradingview.com/external-embedding/';
 const widgets = {
   quote: { label: 'Market snapshot', script: 'embed-widget-symbol-info.js',
@@ -251,6 +253,64 @@ function evidenceDetails(story) {
   return details.children.length > 1 ? details : null;
 }
 
+function readBookmarks() {
+  const raw = localStorage.getItem(bookmarkKey);
+  const stories = raw === null ? [] : JSON.parse(raw);
+  if (!Array.isArray(stories) || stories.some(story => !story || typeof story.id !== 'string'
+      || typeof story.headline !== 'string' || !Array.isArray(story.source_urls))) {
+    throw new Error('Invalid bookmark list');
+  }
+  return stories;
+}
+
+function updateBookmarkButton(control, saved) {
+  control.textContent = saved ? 'Remove bookmark' : 'Save for Later';
+}
+
+function bookmarkControls(story) {
+  const id = story.bookmarkId || story.id;
+  const container = element('div', 'bookmark-controls');
+  const feedback = element('p', 'bookmark-feedback');
+  feedback.setAttribute('role', 'status');
+  const control = button('Save for Later', 'button', () => {
+    try {
+      const stories = readBookmarks();
+      const saved = stories.some(item => item.id === id);
+      const next = saved ? stories.filter(item => item.id !== id) : [{ ...story, id }, ...stories];
+      localStorage.setItem(bookmarkKey, JSON.stringify(next));
+      if (currentRoute().page === 'saved-stories') {
+        renderRoute(true);
+        return;
+      }
+      for (const copy of view.querySelectorAll('[data-bookmark-id]')) {
+        if (copy.dataset.bookmarkId === id) updateBookmarkButton(copy, !saved);
+      }
+      feedback.textContent = saved ? 'Bookmark removed.' : 'Story saved.';
+    } catch {
+      feedback.textContent = 'Could not update this bookmark. Check your browser storage settings.';
+    }
+  });
+  control.dataset.bookmarkId = id;
+  try {
+    updateBookmarkButton(control, readBookmarks().some(item => item.id === id));
+  } catch {
+    control.disabled = true;
+    feedback.textContent = 'Bookmarks are unavailable in this browser.';
+  }
+  container.append(control, feedback);
+  return container;
+}
+
+function renderSavedStories() {
+  view.append(pageHeading('Saved Stories', 'Bookmarks saved in this browser.'));
+  try {
+    view.append(storyList(readBookmarks(), 'No saved stories yet',
+      'Use Save for Later on any story card to keep it here.', 'h2'));
+  } catch {
+    view.append(statePanel('Bookmarks unavailable', 'Check your browser storage settings.', { error: true }));
+  }
+}
+
 function storyCard(story, titleTag) {
   const card = element('article', 'story');
   card.id = 'story-' + story.id;
@@ -281,7 +341,7 @@ function storyCard(story, titleTag) {
     anchor.setAttribute('aria-label', `Source ${index + 1} from ${source.label}, opens in a new tab`);
     sourcesRow.append(anchor);
   }
-  footer.append(sourcesRow);
+  footer.append(sourcesRow, bookmarkControls(story));
   card.append(footer);
   return card;
 }
@@ -321,7 +381,7 @@ function renderWeeklyRecap() {
   const sections = element('div', 'stack');
   for (const { company, stories } of recap.groups) {
     const section = element('section');
-    const companyStories = stories.map(story => ({ ...story, id: company.symbol + '-' + story.id }));
+    const companyStories = stories.map(story => ({ ...story, bookmarkId: story.id, id: company.symbol + '-' + story.id }));
     section.append(sectionHeading(company.name), storyList(companyStories, 'No saved stories for this company',
       'Stories appear here when a saved briefing in this date range covers the company.'));
     sections.append(section);
@@ -703,6 +763,8 @@ function renderRoute(focus = false) {
   if (page === 'missing') {
     view.append(pageHeading('Page unavailable'), statePanel('Choose a dashboard tab', '',
       { action: link('#/general', 'Go to General News', 'button') }));
+  } else if (page === 'saved-stories') {
+    renderSavedStories();
   } else if (!state) {
     view.append(pageHeading(pages[page]?.[0] || 'Company profile'));
     view.append(stateError ? statePanel('Dashboard unavailable', stateError,

@@ -68,6 +68,12 @@ watched company from today and the previous six Eastern calendar days. The tab
 shows how many of the seven days have saved briefings and keeps the original
 source links on each story.
 
+## Save for Later
+
+Select **Save for Later** on a story card to keep its summary and source links
+in **Saved Stories**. Bookmarks use the same browser profile and dashboard
+address across visits. Select **Remove bookmark** to remove an entry.
+
 To check prerequisites or run the live digest manually:
 
 ```sh

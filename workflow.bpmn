@@ -179,7 +179,7 @@
       </bpmn:dataInputAssociation>
     </bpmn:scriptTask>
     <bpmn:userTask id="read_dashboard" name="Review news and portfolio&#10;app.js">
-      <bpmn:documentation>web/app.js: browse General News, Company News, Acquisitions, Weekly Recap or Portfolio. Weekly Recap shows the seven-day coverage count and ranked stories by company. From a story card, the operator can save or remove a bookmark. The browser stores the story snapshot and original links in local storage for the dashboard address. Saved Stories reads this list even after a story leaves the archive. The dashboard reports storage failures. Company links also support direct navigation.</bpmn:documentation>
+      <bpmn:documentation>web/app.js: browse General News, Company News, Acquisitions, Weekly Recap or Portfolio. Weekly Recap shows the seven-day coverage count and ranked stories by company. From a story card, the operator can save or remove a bookmark. The browser stores the story snapshot and original links in local storage for the dashboard address. Saved Stories reads this list even after a story leaves the archive. The dashboard reports storage failures. The operator can also open Market Overview. The browser requests index quote widgets from TradingView and market reporting from the local dashboard program, which uses fixed RSS queries. Quote and news failures are shown independently. Company links also support direct navigation.</bpmn:documentation>
       <bpmn:incoming>to_read_dashboard</bpmn:incoming>
       <bpmn:outgoing>to_company_page_wanted</bpmn:outgoing>
     </bpmn:userTask>

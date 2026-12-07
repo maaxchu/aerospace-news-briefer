@@ -9,6 +9,7 @@ import re
 import secrets
 from urllib.parse import parse_qs, urlsplit
 
+from market_news import latest_market_news
 from news_state import state_dir
 from schedule import EASTERN
 from watchlist import add_company, load_watchlist, match_symbols, normalize_symbol, remove_company
@@ -164,6 +165,9 @@ def create_server(project: Path, port: int = 8765) -> ThreadingHTTPServer:
                 except (OSError, RuntimeError):
                     return self._error(500, 'Could not read the dashboard asset.')
                 return self._respond(200, body, content_type)
+
+            if self.path == '/api/market-news':
+                return self._json(200, latest_market_news(datetime.now(EASTERN)))
 
             if self.path == '/api/state':
                 try:

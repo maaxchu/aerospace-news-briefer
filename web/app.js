@@ -1,6 +1,7 @@
 'use strict';
 
 const pages = {
+  'market-overview': ['Market Overview'],
   general: ['General News', 'Sector developments across industrials, aerospace and defense.'],
   'company-news': ['Company News', 'Business updates from saved digests. Use the company filter to follow a single name.'],
   acquisitions: ['Acquisitions', 'Follow the GE Aerospace–CPP transaction and other deals at different stages of evidence.'],
@@ -21,6 +22,12 @@ const dealGroups = [
   ['potential', 'Potential acquisitions', 'Possible deals, from official processes and reported talks to speculation and hypotheses.'],
 ];
 const bookmarkKey = 'market-briefing.saved-stories.v1';
+const marketIndices = [
+  ['spx', 'S&P 500', 'SP:SPX'],
+  ['ixic', 'Nasdaq Composite', 'NASDAQ:IXIC'],
+  ['dji', 'Dow Jones Industrial Average', 'DJ:DJI'],
+  ['rut', 'Russell 2000', 'CBOEFTSE:RUT'],
+];
 const widgetBase = 'https://s3.tradingview.com/external-embedding/';
 const widgets = {
   quote: { label: 'Market snapshot', script: 'embed-widget-symbol-info.js',
@@ -617,8 +624,71 @@ function renderPortfolio(signal) {
   view.append(layout);
 }
 
-function marketPanel(kind, symbol) {
-  const definition = widgets[kind];
+function marketArticles(title, articles) {
+  const section = element('section');
+  section.append(sectionHeading(title));
+  const grid = element('div', 'news-grid');
+  for (const article of articles) {
+    const card = element('article', 'story');
+    const heading = element('h3', 'story-title');
+    const [source] = storySources([article.url]);
+    heading.append(source ? externalLink(source.href, article.title) : article.title);
+    card.append(heading, element('p', 'story-dates', article.source));
+    const published = new Date(article.published_at);
+    if (article.published_at && !Number.isNaN(published.getTime())) {
+      const time = element('time', 'story-dates', generationFormat.format(published));
+      time.dateTime = article.published_at;
+      card.append(time);
+    }
+    if (article.excerpt) card.append(element('p', 'story-summary', article.excerpt));
+    grid.append(card);
+  }
+  section.append(grid);
+  return section;
+}
+
+async function renderMarketOverview(signal) {
+  view.append(pageHeading('Market Overview',
+    'TradingView index levels and changes from the previous close. Quotes may be delayed.'));
+  const quotes = element('div', 'market-index-grid');
+  const news = element('div', 'stack');
+  const loading = statePanel('Loading market reporting…', '', { loading: true });
+  news.append(loading);
+  view.append(quotes, news);
+  for (const [, title, symbol] of marketIndices) {
+    const quote = marketPanel('quote', symbol, title);
+    quotes.append(quote.panel);
+    mountMarketWidget(quote, symbol, signal);
+  }
+  try {
+    const data = await requestJSON('/api/market-news', { signal });
+    if (signal.aborted) return;
+    news.replaceChildren(sectionHeading('What’s moving markets',
+      'Published reporting from the past 48 hours. Article timing can differ from quote timing.'));
+    if (data.unavailable) {
+      news.append(statePanel('Market reporting unavailable', 'The news feeds did not respond.', { error: true }));
+      return;
+    }
+    if (data.failed_feeds.length) {
+      news.append(statePanel('Some news feeds are unavailable', data.failed_feeds.join(', ')));
+    }
+    let hasCoverage = false;
+    for (const [key, title] of marketIndices) {
+      if (!data.groups[key].length) continue;
+      news.append(marketArticles(title, data.groups[key]));
+      hasCoverage = true;
+    }
+    if (data.context.length) news.append(marketArticles('Broader market coverage', data.context));
+    if (!hasCoverage) news.append(statePanel('No index-specific drivers reported',
+      'No recent feed article directly tied one of these index moves to a driver.'));
+  } catch {
+    if (!signal.aborted) loading.replaceWith(statePanel(
+      'Market reporting unavailable', 'Reload this tab to try the news feeds again.', { error: true }));
+  }
+}
+
+function marketPanel(kind, symbol, title) {
+  const definition = title ? { ...widgets[kind], label: title } : widgets[kind];
   const url = 'https://www.tradingview.com/symbols/' + symbol.replace(':', '-') + '/'
     + (kind === 'financials' ? 'financials-overview/' : '');
   const panel = element('section', 'widget-panel widget-' + kind);
@@ -763,6 +833,8 @@ function renderRoute(focus = false) {
   if (page === 'missing') {
     view.append(pageHeading('Page unavailable'), statePanel('Choose a dashboard tab', '',
       { action: link('#/general', 'Go to General News', 'button') }));
+  } else if (page === 'market-overview') {
+    renderMarketOverview(signal);
   } else if (page === 'saved-stories') {
     renderSavedStories();
   } else if (!state) {

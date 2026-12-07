@@ -74,6 +74,12 @@ Select **Save for Later** on a story card to keep its summary and source links
 in **Saved Stories**. Bookmarks use the same browser profile and dashboard
 address across visits. Select **Remove bookmark** to remove an entry.
 
+## Market Overview
+
+Open **Market Overview** for index levels and daily moves from TradingView and
+recent linked reports about what moved the market. Quotes may be delayed. The
+dashboard loads recent market coverage separately when you visit this tab.
+
 To check prerequisites or run the live digest manually:
 
 ```sh

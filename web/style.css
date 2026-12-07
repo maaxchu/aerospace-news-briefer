@@ -175,6 +175,7 @@ button[disabled] { cursor: wait; opacity: .62; }
 .evidence summary { cursor: pointer; color: var(--teal); font-weight: 650; width: fit-content; }
 .evidence ul { padding-left: 1.2rem; margin: .4rem 0 0; }
 .evidence ul + ul { margin-top: .5rem; }
+.market-index-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; margin-bottom: 2rem; }
 .story-footer { margin-top: auto; padding-top: .95rem; }
 .bookmark-controls { margin-top: .75rem; }
 .bookmark-feedback { margin: .4rem 0 0; font-size: .85rem; }
